@@ -1,0 +1,3267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaSync • Water Refilling Station Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- AUTH SCREEN (HERO LEFT + PORTAL CARD RIGHT) -->
+  <div id="auth-screen" class="min-h-screen flex items-center justify-center p-4 lg:p-8 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <div class="w-full max-w-6xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+      <!-- LEFT HERO SHOWCASE -->
+      <div class="lg:col-span-7 space-y-5">
+        <span class="inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-cyan-400 bg-cyan-500/10 border border-cyan-500/30 px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          Rich In Wellness Purified Drinking Water
+        </span>
+
+        <div class="border-l-4 border-cyan-400 pl-4 space-y-2">
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight leading-tight">
+            Pure Water, <span class="text-cyan-400">Delivered Fast.</span>
+          </h1>
+          <p class="text-sm text-slate-300 max-w-xl leading-relaxed">
+            Welcome to <strong class="text-white">AquaSync</strong> — our smart water refilling and delivery management system. Order purified drinking water online, track your rider in real time, and get instant SMS &amp; email updates.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">5-Gallon Refill</span>
+              <span class="text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2 py-0.5 rounded-full">Free Delivery</span>
+            </div>
+            <p class="text-2xl font-extrabold text-white pt-1">PHP 35.00 <span class="text-xs font-normal text-slate-400">/ gallon</span></p>
+            <p class="text-xs text-slate-400">18-stage purified &amp; mineralized drinking water</p>
+          </div>
+
+          <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-amber-400">New Container + Water</span>
+              <span class="text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full">Brand New</span>
+            </div>
+            <p class="text-2xl font-extrabold text-white pt-1">PHP 250.00 <span class="text-xs font-normal text-slate-400">/ container</span></p>
+            <p class="text-xs text-slate-400">Sealed food-grade 5-gallon round or slim container</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-3.5">
+            <p class="text-xs font-bold text-white">1-Click Online Order</p>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Choose COD or GCash for home delivery or store pick-up.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-3.5">
+            <p class="text-xs font-bold text-white">Live Rider Tracking</p>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Know when your order is preparing, on the way, or delivered.</p>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800/80 rounded-xl p-3.5">
+            <p class="text-xs font-bold text-white">SMS &amp; Email Alerts</p>
+            <p class="text-[11px] text-slate-400 mt-1 leading-snug">Automated receipts and arrival notifications on your phone.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 pt-1">
+          <button type="button" onclick="switchAuthTab('register')" class="bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/30 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+            Create Customer Account →
+          </button>
+          <span class="text-xs text-slate-400">Open Daily • 7:00 AM - 6:00 PM</span>
+        </div>
+      </div>
+
+      <!-- RIGHT PORTAL CARD -->
+      <div class="lg:col-span-5">
+        <div class="w-full bg-slate-900/95 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden">
+          <div class="pt-6 pb-4 px-6 bg-slate-950 border-b border-slate-800 text-center">
+            <h2 class="text-xl font-extrabold text-white">AquaSync Portal</h2>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 mt-1">Sign in or register to continue</p>
+          </div>
+
+          <div class="grid grid-cols-2 text-xs font-bold border-b border-slate-800 bg-slate-950/60">
+            <button type="button" id="tab-btn-login" onclick="switchAuthTab('login')" class="py-3.5 text-cyan-400 border-b-2 border-cyan-400 bg-slate-900/50 transition text-center">
+              Sign In
+            </button>
+            <button type="button" id="tab-btn-register" onclick="switchAuthTab('register')" class="py-3.5 text-slate-400 hover:text-white transition text-center">
+              Customer Register
+            </button>
+          </div>
+
+          <!-- LOGIN FORM -->
+          <form id="form-login" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1.5">Email Address</label>
+              <input type="email" id="login-email" required placeholder="you@aquasync.com" class="w-full bg-slate-100 text-slate-900 placeholder-slate-500 text-sm font-medium px-4 py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-cyan-400">
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1.5">Password</label>
+              <div class="relative">
+                <input type="password" id="login-password" required placeholder="Enter password" class="w-full bg-slate-100 text-slate-900 placeholder-slate-500 text-sm font-medium px-4 py-2.5 pr-16 rounded-xl outline-none focus:ring-2 focus:ring-cyan-400">
+                <button type="button" id="toggle-login-pw" onclick="togglePasswordVisibility('login-password', 'toggle-login-pw')" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-cyan-600 hover:text-cyan-700">
+                  Show
+                </button>
+              </div>
+              <div class="flex justify-end mt-1.5">
+                <button type="button" onclick="openForgotPasswordModal()" class="text-xs text-cyan-400 hover:underline font-semibold">
+                  Forgot Password?
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-500 hover:to-blue-700 text-white font-extrabold py-3 rounded-xl shadow-lg shadow-cyan-500/20 transition">
+              Sign In
+            </button>
+          </form>
+
+          <!-- REGISTER FORM -->
+          <form id="form-register" onsubmit="handleRegister(event)" class="p-5 space-y-3 hidden max-h-[75vh] overflow-y-auto">
+            <div>
+              <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Full Name</label>
+              <input type="text" id="reg-name" required placeholder="Clara Trazares" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3.5 py-2 rounded-xl outline-none focus:border-cyan-500">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Email Address</label>
+                <input type="email" id="reg-email" required placeholder="clara@gmail.com" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-500">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Phone Number</label>
+                <input type="text" id="reg-phone" required placeholder="09XXXXXXXXX" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-500">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Password</label>
+                <div class="relative">
+                  <input type="password" id="reg-password" required placeholder="Create password" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 pr-12 rounded-xl outline-none focus:border-cyan-500">
+                  <button type="button" id="toggle-reg-pw" onclick="togglePasswordVisibility('reg-password', 'toggle-reg-pw')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-cyan-400">
+                    Show
+                  </button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Confirm Password</label>
+                <div class="relative">
+                  <input type="password" id="reg-confirm-password" required placeholder="Repeat password" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 pr-12 rounded-xl outline-none focus:border-cyan-500">
+                  <button type="button" id="toggle-reg-cpw" onclick="togglePasswordVisibility('reg-confirm-password', 'toggle-reg-cpw')" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] font-bold text-cyan-400">
+                    Show
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Complete Delivery Address</label>
+              <input type="text" id="reg-address" required placeholder="Purok, Barangay, Municipality" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3.5 py-2 rounded-xl outline-none focus:border-cyan-500">
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Landmark</label>
+                <input type="text" id="reg-landmark" placeholder="Near Brgy. Hall / Plaza" class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-500">
+              </div>
+              <div>
+                <label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Google Maps Link</label>
+                <input type="url" id="reg-map" placeholder="https://maps.app.goo.gl/..." class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-500">
+              </div>
+            </div>
+
+            <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 to-blue-600 hover:from-cyan-500 hover:to-blue-700 text-white font-extrabold py-2.5 rounded-xl shadow-lg shadow-cyan-500/20 transition mt-1 text-xs">
+              Register &amp; Order Online
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL: FORGOT PASSWORD -->
+  <div id="modal-forgot-password" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <div>
+          <h3 class="font-bold text-white text-lg">Reset Password</h3>
+          <p class="text-xs text-slate-400">Verify your email and phone number</p>
+        </div>
+        <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-400 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800">
+          Close
+        </button>
+      </div>
+      <form id="form-forgot-password" onsubmit="handleForgotPasswordSubmit(event)" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Account Email</label>
+          <input type="email" id="fp-email" required class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Registered Phone</label>
+          <input type="text" id="fp-phone" required class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">New Password</label>
+          <input type="password" id="fp-new-password" required class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Confirm New Password</label>
+          <input type="password" id="fp-confirm-password" required class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-xl transition">
+          Update Password
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MAIN APP SHELL -->
+  <div id="app-shell" class="hidden min-h-screen flex items-start">
+    <!-- STICKY SIDEBAR -->
+    <aside class="w-64 bg-slate-900 border-r border-slate-800 flex flex-col justify-between flex-shrink-0 sticky top-0 h-screen overflow-y-auto">
+      <div>
+        <div class="p-5 border-b border-slate-800">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xl font-extrabold text-white tracking-tight">Aqua<span class="text-cyan-400">Sync</span></h2>
+            <span id="role-badge-sidebar" class="text-[10px] font-extrabold uppercase bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-full">
+              PORTAL
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Rich In Wellness Station</p>
+        </div>
+
+        <!-- OWNER / ADMIN NAV -->
+        <nav id="nav-group-owner" class="p-3 space-y-1 text-sm hidden">
+          <button type="button" id="nav-dashboard" onclick="switchTab('dashboard')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Dashboard</span>
+          </button>
+          <button type="button" id="nav-orders" onclick="switchTab('orders')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Orders</span>
+            <span id="badge-pending" class="bg-amber-500/20 text-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button type="button" id="nav-assign-riders" onclick="switchTab('assign-riders')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Assign Riders</span>
+            <span id="badge-unassigned" class="bg-cyan-500/20 text-cyan-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button type="button" id="nav-delivery" onclick="switchTab('delivery')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Delivery Tracking</span>
+          </button>
+          <button type="button" id="nav-riders" onclick="switchTab('riders')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Riders &amp; Remit</span>
+            <span id="badge-remittances" class="bg-amber-500/20 text-amber-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button type="button" id="nav-customers" onclick="switchTab('customers')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Customers</span>
+          </button>
+          <button type="button" id="nav-notifications" onclick="switchTab('notifications')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Notifications</span>
+            <span id="badge-notifs" class="bg-blue-500/20 text-blue-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </nav>
+
+        <!-- CUSTOMER NAV -->
+        <nav id="nav-group-customer" class="p-3 space-y-1 text-sm hidden">
+          <button type="button" id="nav-customer-portal" onclick="switchTab('customer-portal')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Order Water</span>
+          </button>
+          <button type="button" id="nav-customer-profile" onclick="switchTab('customer-profile')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>My Profile &amp; Address</span>
+          </button>
+          <button type="button" id="nav-notifications-cust" onclick="switchTab('notifications')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Alerts</span>
+            <span id="badge-cust-notifs" class="bg-blue-500/20 text-blue-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </nav>
+
+        <!-- RIDER NAV -->
+        <nav id="nav-group-rider" class="p-3 space-y-1 text-sm hidden">
+          <button type="button" id="nav-rider-portal" onclick="switchTab('rider-portal')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Delivery Queue</span>
+            <span id="badge-rider-queue" class="bg-cyan-500/20 text-cyan-300 text-[11px] font-bold px-2 py-0.5 rounded-full">0</span>
+          </button>
+          <button type="button" id="nav-rider-history" onclick="switchTab('rider-history')" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-slate-300 hover:bg-slate-800/70 font-semibold transition">
+            <span>Delivery History</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-slate-800 space-y-3 bg-slate-950/50">
+        <div>
+          <p id="active-user-name" class="text-xs font-bold text-white truncate">User Name</p>
+          <p id="active-user-role" class="text-[11px] text-cyan-400 uppercase font-semibold">role</p>
+        </div>
+        <button type="button" onclick="handleLogout()" class="w-full bg-slate-800 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-slate-300 text-xs font-bold py-2 rounded-xl transition">
+          Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <header class="bg-slate-900/90 border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 backdrop-blur">
+        <div>
+          <h1 id="page-title" class="text-lg font-extrabold text-white">Dashboard</h1>
+        </div>
+
+        <div id="owner-header-actions" class="flex items-center gap-2.5 hidden">
+          <button type="button" onclick="openCustomerModal()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            + Add Customer
+          </button>
+          <button type="button" onclick="openNewOrderModal()" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl shadow transition">
+            + New Order
+          </button>
+        </div>
+
+        <div id="rider-header-actions" class="flex items-center gap-3 hidden">
+          <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 px-3 py-1.5 rounded-xl">
+            <span id="rider-duty-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span id="rider-duty-label" class="text-xs font-extrabold text-emerald-400">ON DUTY</span>
+          </div>
+          <button type="button" id="rider-duty-toggle-btn" onclick="toggleRiderDutyStatus()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            Go Off Duty
+          </button>
+        </div>
+      </header>
+
+      <div class="p-6 space-y-6 max-w-7xl w-full mx-auto">
+
+        <!-- ADMIN REMITTANCE NOTIFY BANNER -->
+        <div id="admin-remittance-notify-banner" class="hidden bg-amber-500/10 border border-amber-500/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <p id="admin-remittance-notify-text" class="text-xs font-bold text-amber-300">
+              Pending rider cash remittance waiting for confirmation.
+            </p>
+          </div>
+          <button type="button" onclick="switchTab('riders')" class="bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/40 text-xs font-bold px-3.5 py-1.5 rounded-xl transition">
+            Verify &amp; Notify
+          </button>
+        </div>
+
+        <!-- DASHBOARD -->
+        <section id="section-dashboard" class="tab-content space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Orders</p>
+              <h3 id="stat-total-orders" class="text-2xl font-extrabold text-white mt-1.5">0</h3>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Revenue</p>
+              <h3 id="stat-revenue" class="text-2xl font-extrabold text-emerald-400 mt-1.5">PHP 0.00</h3>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Active Riders</p>
+              <h3 id="stat-total-riders" class="text-2xl font-extrabold text-cyan-400 mt-1.5">0</h3>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Out for Delivery</p>
+              <h3 id="stat-out-delivery" class="text-2xl font-extrabold text-amber-400 mt-1.5">0</h3>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-white text-base">Recent Orders</h3>
+                <button type="button" onclick="switchTab('orders')" class="text-xs text-cyan-400 hover:underline font-semibold">View All</button>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                  <thead class="bg-slate-900/80 text-xs text-slate-400 border-b border-slate-700 uppercase">
+                    <tr>
+                      <th class="py-2.5 px-3">Order</th>
+                      <th class="py-2.5 px-3">Customer</th>
+                      <th class="py-2.5 px-3">Rider</th>
+                      <th class="py-2.5 px-3">Status</th>
+                      <th class="py-2.5 px-3 text-right">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashboard-recent-orders-body" class="divide-y divide-slate-700/50"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+              <div class="flex justify-between items-center mb-4">
+                <h3 class="font-bold text-white text-base">Latest Alerts &amp; Remittance Notify</h3>
+                <button type="button" onclick="switchTab('notifications')" class="text-xs text-cyan-400 hover:underline font-semibold">Logs</button>
+              </div>
+              <div id="dashboard-sms-preview" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ORDERS -->
+        <section id="section-orders" class="tab-content hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase text-slate-400">Total Orders</p>
+              <h3 id="ord-stat-total" class="text-2xl font-extrabold text-white mt-1">0</h3>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase text-slate-400">Active Orders</p>
+              <h3 id="ord-stat-active" class="text-2xl font-extrabold text-cyan-400 mt-1">0</h3>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase text-slate-400">Delivered Sales</p>
+              <h3 id="ord-stat-sales" class="text-2xl font-extrabold text-emerald-400 mt-1">PHP 0.00</h3>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl flex flex-wrap justify-between items-center gap-3">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="filter-all" onclick="filterOrdersByStatus('all')" class="order-filter-btn text-xs px-3 py-1.5 rounded-lg bg-cyan-600 text-white font-semibold">All</button>
+              <button type="button" id="filter-pending" onclick="filterOrdersByStatus('pending')" class="order-filter-btn text-xs px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 font-semibold">Pending</button>
+              <button type="button" id="filter-preparing" onclick="filterOrdersByStatus('preparing')" class="order-filter-btn text-xs px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 font-semibold">Preparing</button>
+              <button type="button" id="filter-out_for_delivery" onclick="filterOrdersByStatus('out_for_delivery')" class="order-filter-btn text-xs px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 font-semibold">Out for Delivery</button>
+              <button type="button" id="filter-delivered" onclick="filterOrdersByStatus('delivered')" class="order-filter-btn text-xs px-3 py-1.5 rounded-lg bg-slate-900 text-slate-300 font-semibold">Delivered</button>
+            </div>
+            <div class="flex items-center gap-3">
+              <input type="text" id="order-search" oninput="renderOrdersTable()" placeholder="Search ID, customer, rider..." class="bg-slate-900 border border-slate-700 text-slate-200 text-xs px-3.5 py-2 rounded-xl outline-none focus:border-cyan-500">
+              <span id="orders-showing-count" class="text-xs text-slate-400">Showing 0 of 0</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-900/80 text-xs text-slate-400 border-b border-slate-700 uppercase">
+                  <tr>
+                    <th class="py-3.5 px-4">Order</th>
+                    <th class="py-3.5 px-4">Customer &amp; Address</th>
+                    <th class="py-3.5 px-4">Items &amp; Payment</th>
+                    <th class="py-3.5 px-4">Rider</th>
+                    <th class="py-3.5 px-4">Total &amp; Status</th>
+                    <th class="py-3.5 px-4 text-center">Receipt</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body" class="divide-y divide-slate-700/50"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ASSIGN RIDERS -->
+        <section id="section-assign-riders" class="tab-content hidden space-y-5">
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-4 space-y-3">
+            <div class="flex flex-wrap justify-between items-center gap-2">
+              <div>
+                <h3 class="font-bold text-white text-sm">Live Rider Availability</h3>
+                <p class="text-xs text-slate-400">Check who is available or currently out delivering</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs font-bold">
+                <span id="rider-avail-summary" class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 px-2.5 py-1 rounded-full">0 Available</span>
+                <span id="rider-busy-summary" class="bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 px-2.5 py-1 rounded-full">0 Delivering</span>
+              </div>
+            </div>
+            <div id="live-riders-status-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div class="flex items-center gap-2">
+              <button type="button" id="subtab-unassigned" onclick="switchAssignSubTab('unassigned')" class="px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white transition flex items-center gap-2">
+                <span>Unassigned</span>
+                <span id="unassigned-count-label" class="bg-slate-950/60 px-2 py-0.5 rounded-full">0</span>
+              </button>
+              <button type="button" id="subtab-assigned" onclick="switchAssignSubTab('assigned')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 hover:text-white transition flex items-center gap-2">
+                <span>Assigned</span>
+                <span id="assigned-count-label" class="bg-slate-800 px-2 py-0.5 rounded-full">0</span>
+              </button>
+            </div>
+            <p class="text-xs text-slate-400">Select a rider on each order row and click Assign</p>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-900/80 text-xs text-slate-400 border-b border-slate-700 uppercase">
+                  <tr>
+                    <th class="py-3.5 px-4">Order ID</th>
+                    <th class="py-3.5 px-4">Customer &amp; Delivery Address</th>
+                    <th class="py-3.5 px-4">Items &amp; Total</th>
+                    <th class="py-3.5 px-4">Assign / Change Rider</th>
+                  </tr>
+                </thead>
+                <tbody id="assign-orders-table-body" class="divide-y divide-slate-700/50"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- DELIVERY TRACKING -->
+        <section id="section-delivery" class="tab-content hidden space-y-4">
+          <div class="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3">
+            <input type="text" id="dispatch-search" oninput="renderDeliveryBoard()" placeholder="Search order ID, customer, or rider..." class="w-full sm:w-80 bg-slate-900 border border-slate-700 text-slate-200 text-sm px-4 py-2 rounded-xl outline-none focus:border-cyan-500">
+            <p class="text-xs text-slate-400">Scroll inside each column to view more orders</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-4 flex flex-col h-[70vh]">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-700 flex-shrink-0">
+                <h3 class="font-bold text-amber-400 text-sm">Pending / Preparing</h3>
+                <span id="count-prep" class="bg-amber-500/20 text-amber-300 text-xs px-2.5 py-0.5 rounded-full font-bold">0</span>
+              </div>
+              <div id="delivery-list-preparing" class="space-y-2.5 flex-1 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-4 flex flex-col h-[70vh]">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-700 flex-shrink-0">
+                <h3 class="font-bold text-cyan-400 text-sm">Out for Delivery</h3>
+                <span id="count-out" class="bg-cyan-500/20 text-cyan-300 text-xs px-2.5 py-0.5 rounded-full font-bold">0</span>
+              </div>
+              <div id="delivery-list-out" class="space-y-2.5 flex-1 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="bg-slate-800/50 border border-slate-700/60 rounded-2xl p-4 flex flex-col h-[70vh]">
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-700 flex-shrink-0">
+                <h3 class="font-bold text-emerald-400 text-sm">Delivered</h3>
+                <span id="count-delivered" class="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-bold">0</span>
+              </div>
+              <div id="delivery-list-completed" class="space-y-2.5 flex-1 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- DELIVERY PERSONNEL + RIDER CASH REMITTANCE VERIFICATION -->
+        <section id="section-riders" class="tab-content hidden space-y-6">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-white text-base">Registered Delivery Personnel</h3>
+              <p class="text-xs text-slate-400">Add or remove rider accounts and check live availability</p>
+            </div>
+            <button type="button" onclick="openAddRiderModal()" class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-4 py-2.5 rounded-xl">
+              + Add New Rider
+            </button>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-900/80 text-xs text-slate-400 border-b border-slate-700 uppercase">
+                  <tr>
+                    <th class="py-3.5 px-4">Rider ID</th>
+                    <th class="py-3.5 px-4">Deliverer Name</th>
+                    <th class="py-3.5 px-4">Email Login</th>
+                    <th class="py-3.5 px-4">Contact Number</th>
+                    <th class="py-3.5 px-4">Live Status</th>
+                    <th class="py-3.5 px-4 text-center">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="riders-table-body" class="divide-y divide-slate-700/50"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ADMIN RIDER CASH REMITTANCE QUEUE & NOTIFY -->
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-700/80 flex flex-wrap justify-between items-center gap-3 bg-slate-900/50">
+              <div>
+                <h3 class="font-bold text-white text-base">Rider Cash Remittances (Admin Verification)</h3>
+                <p class="text-xs text-slate-400">Confirm cash turned over by riders and send instant received notification</p>
+              </div>
+              <button type="button" onclick="syncWithBackend()" class="bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-slate-700 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                Refresh Remittances
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-900/80 text-xs text-slate-400 border-b border-slate-700 uppercase">
+                  <tr>
+                    <th class="py-3.5 px-4">Remit ID</th>
+                    <th class="py-3.5 px-4">Rider</th>
+                    <th class="py-3.5 px-4">COD Orders</th>
+                    <th class="py-3.5 px-4 text-right">Amount</th>
+                    <th class="py-3.5 px-4">Status &amp; Notify</th>
+                    <th class="py-3.5 px-4 text-center">Admin Action</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-remittances-table-body" class="divide-y divide-slate-700/50"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMERS -->
+        <section id="section-customers" class="tab-content hidden space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total Customers</p>
+                <h3 id="cust-stat-total" class="text-2xl font-extrabold text-white mt-1">0</h3>
+              </div>
+              <span class="bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 text-xs font-bold px-3 py-1 rounded-full">Directory</span>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Active Buyers</p>
+                <h3 id="cust-stat-active" class="text-2xl font-extrabold text-emerald-400 mt-1">0</h3>
+              </div>
+              <span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full">With Orders</span>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Top Customer Spend</p>
+                <h3 id="cust-stat-top" class="text-2xl font-extrabold text-amber-400 mt-1">PHP 0.00</h3>
+              </div>
+              <span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full">VIP Tier</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/60 border border-slate-700/60 p-3.5 rounded-2xl flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full sm:w-auto flex-1">
+              <input type="text" id="customer-search" oninput="renderCustomersTable()" placeholder="Search name, phone, or address..." class="w-full sm:w-80 bg-slate-900 border border-slate-700 text-slate-200 text-sm px-4 py-2 rounded-xl outline-none focus:border-cyan-500">
+              <select id="customer-activity-filter" onchange="renderCustomersTable()" class="w-full sm:w-48 bg-slate-900 border border-slate-700 text-slate-200 text-xs font-semibold px-3.5 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+                <option value="all">All Customers</option>
+                <option value="active">With Order History</option>
+                <option value="new">New (No Orders Yet)</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span id="customer-showing-count" class="text-xs text-slate-400 font-medium">Showing 0 customers</span>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="overflow-y-auto overflow-x-auto max-h-[55vh]">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-950 text-xs text-slate-400 border-b border-slate-700 uppercase sticky top-0 z-10">
+                  <tr>
+                    <th class="py-3.5 px-4">Customer</th>
+                    <th class="py-3.5 px-4">Contact &amp; Email</th>
+                    <th class="py-3.5 px-4">Delivery Address &amp; Pin</th>
+                    <th class="py-3.5 px-4 text-center">Order History</th>
+                    <th class="py-3.5 px-4 text-center">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customers-table-body" class="divide-y divide-slate-700/50"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- NOTIFICATION LOGS -->
+        <section id="section-notifications" class="tab-content hidden space-y-6">
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5 max-w-4xl mx-auto">
+            <div class="flex justify-between items-center mb-5 border-b border-slate-700 pb-4">
+              <div>
+                <h3 class="font-bold text-white text-base">SMS &amp; Email Notifications Log</h3>
+                <p class="text-xs text-slate-400">Automated order confirmation, delivery, and remittance alerts</p>
+              </div>
+              <div class="flex items-center gap-3">
+                <button type="button" onclick="syncWithBackend()" class="text-xs text-cyan-400 hover:text-cyan-300 font-semibold">Refresh</button>
+                <button type="button" onclick="clearNotifications()" class="text-xs text-rose-400 hover:text-rose-300 font-semibold">Clear Log</button>
+              </div>
+            </div>
+            <div id="full-notifications-list" class="space-y-3"></div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER PORTAL -->
+        <section id="section-customer-portal" class="tab-content hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="bg-slate-800/80 border border-slate-700/60 px-4 py-3 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Active Orders</p>
+                <h3 id="my-stat-active" class="text-xl font-extrabold text-cyan-400 mt-0.5">0</h3>
+              </div>
+              <span class="bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full">In Progress</span>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700/60 px-4 py-3 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Completed Deliveries</p>
+                <h3 id="my-stat-completed" class="text-xl font-extrabold text-emerald-400 mt-0.5">0</h3>
+              </div>
+              <span class="bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full">Delivered</span>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700/60 px-4 py-3 rounded-2xl flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Total Spent</p>
+                <h3 id="my-stat-spent" class="text-xl font-extrabold text-white mt-0.5">PHP 0.00</h3>
+              </div>
+              <span class="bg-amber-500/10 text-amber-300 border border-amber-500/30 text-[11px] font-bold px-2.5 py-1 rounded-full">All Orders</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+            <div class="lg:col-span-5 bg-slate-800/80 border border-slate-700/60 rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-white text-sm">Order Water Online</h3>
+                  <p class="text-[11px] text-slate-400">Instant SMS &amp; Email updates</p>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="applyRefillPreset(1)" class="bg-slate-900 hover:bg-cyan-600/20 hover:border-cyan-500/50 border border-slate-700 text-[10px] font-bold text-slate-200 px-2 py-1 rounded-lg transition">1G</button>
+                  <button type="button" onclick="applyRefillPreset(2)" class="bg-slate-900 hover:bg-cyan-600/20 hover:border-cyan-500/50 border border-slate-700 text-[10px] font-bold text-slate-200 px-2 py-1 rounded-lg transition">2G</button>
+                  <button type="button" onclick="applyRefillPreset(3)" class="bg-slate-900 hover:bg-cyan-600/20 hover:border-cyan-500/50 border border-slate-700 text-[10px] font-bold text-slate-200 px-2 py-1 rounded-lg transition">3G</button>
+                  <button type="button" onclick="applyRefillPreset(5)" class="bg-slate-900 hover:bg-cyan-600/20 hover:border-cyan-500/50 border border-slate-700 text-[10px] font-bold text-slate-200 px-2 py-1 rounded-lg transition">5G</button>
+                </div>
+              </div>
+
+              <form onsubmit="handleCustomerOnlineOrder(event)" class="space-y-3">
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-2">
+                    <div>
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-cyan-400">Refill</span>
+                      <p class="text-xs font-bold text-white leading-tight">5-Gal Purified</p>
+                      <p class="text-[11px] text-slate-400">PHP 35 / gal</p>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-950 border border-slate-700 rounded-lg p-0.5">
+                      <button type="button" onclick="adjustCustomerQty('cust-qty-refill', -1)" class="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm transition">-</button>
+                      <input type="number" id="cust-qty-refill" min="0" value="2" oninput="calcCustomerTotal()" class="w-8 bg-transparent text-white text-center font-extrabold text-xs outline-none">
+                      <button type="button" onclick="adjustCustomerQty('cust-qty-refill', 1)" class="w-7 h-7 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-sm transition">+</button>
+                    </div>
+                  </div>
+
+                  <div class="bg-slate-900 p-2.5 rounded-xl border border-slate-800 flex flex-col justify-between space-y-2">
+                    <div>
+                      <span class="text-[9px] font-bold uppercase tracking-wider text-amber-400">With Gallon</span>
+                      <p class="text-xs font-bold text-white leading-tight">New Container</p>
+                      <p class="text-[11px] text-slate-400">PHP 250 / unit</p>
+                    </div>
+                    <div class="flex items-center justify-between bg-slate-950 border border-slate-700 rounded-lg p-0.5">
+                      <button type="button" onclick="adjustCustomerQty('cust-qty-new', -1)" class="w-7 h-7 rounded-md bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm transition">-</button>
+                      <input type="number" id="cust-qty-new" min="0" value="0" oninput="calcCustomerTotal()" class="w-8 bg-transparent text-white text-center font-extrabold text-xs outline-none">
+                      <button type="button" onclick="adjustCustomerQty('cust-qty-new', 1)" class="w-7 h-7 rounded-md bg-cyan-600 hover:bg-cyan-500 text-white font-extrabold text-sm transition">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Fulfillment</label>
+                    <input type="hidden" id="cust-order-type" value="delivery">
+                    <div class="grid grid-cols-2 gap-1">
+                      <button type="button" id="btn-type-delivery" onclick="selectCustomerOrderType('delivery')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-cyan-500 bg-cyan-500/15 text-cyan-300 transition">
+                        Delivery
+                      </button>
+                      <button type="button" id="btn-type-pickup" onclick="selectCustomerOrderType('pickup')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-400 hover:text-white transition">
+                        Pick-up
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Payment</label>
+                    <input type="hidden" id="cust-order-payment" value="cash">
+                    <div class="grid grid-cols-2 gap-1">
+                      <button type="button" id="pay-card-cash" onclick="selectCustomerPayment('cash')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-amber-500/60 bg-amber-500/10 text-amber-300 transition">
+                        COD
+                      </button>
+                      <button type="button" id="pay-card-gcash" onclick="selectCustomerPayment('gcash')" class="py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition">
+                        GCash
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="gcash-info-box" class="hidden bg-blue-500/10 border border-blue-500/30 rounded-xl px-3 py-2 text-[11px] text-blue-200">
+                  <strong>GCash:</strong> 0917-123-4567 (Rich In Wellness) • Show receipt to rider upon delivery.
+                </div>
+
+                <div id="cust-address-wrapper" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                  <div class="sm:col-span-7">
+                    <label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Delivery Address</label>
+                    <input type="text" id="cust-order-address" required placeholder="Purok, Barangay, Municipality" class="w-full bg-slate-900 border border-slate-700 text-white text-xs rounded-xl px-3 py-2 outline-none focus:border-cyan-500">
+                  </div>
+                  <div class="sm:col-span-5">
+                    <label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Rider Note (Optional)</label>
+                    <input type="text" id="cust-order-notes" placeholder="e.g. Gate code / Knock" class="w-full bg-slate-900 border border-slate-700 text-white text-xs rounded-xl px-3 py-2 outline-none focus:border-cyan-500">
+                  </div>
+                </div>
+
+                <div class="bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3">
+                  <div>
+                    <p id="summary-compact-breakdown" class="text-[11px] text-slate-400">2x Refill • Free Delivery</p>
+                    <p id="cust-order-total" class="text-base font-extrabold text-cyan-400">PHP 70.00</p>
+                  </div>
+                  <button type="submit" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-lg shadow-cyan-500/20 transition whitespace-nowrap">
+                    Place Order
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div id="customer-live-tracker" class="hidden bg-slate-800/90 border border-cyan-500/40 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider text-cyan-400">Live Delivery Tracker</span>
+                    <h4 id="tracker-order-title" class="text-sm font-extrabold text-white">Order #000 • 2x 5-Gallon Purified Refill</h4>
+                  </div>
+                  <span id="tracker-rider-pill" class="bg-slate-950 border border-slate-700 text-xs font-semibold text-cyan-300 px-3 py-1 rounded-xl">
+                    Rider: Assigning...
+                  </span>
+                </div>
+
+                <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold">
+                  <div id="step-pending" class="p-1.5 rounded-xl border border-cyan-500 bg-cyan-500/15 text-cyan-300">1. Pending</div>
+                  <div id="step-preparing" class="p-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-500">2. Preparing</div>
+                  <div id="step-out" class="p-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-500">3. On the Way</div>
+                  <div id="step-delivered" class="p-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-500">4. Delivered</div>
+                </div>
+              </div>
+
+              <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+                <div class="px-4 py-3 border-b border-slate-700/80 flex flex-wrap justify-between items-center gap-3 bg-slate-900/40">
+                  <div>
+                    <h3 class="font-bold text-white text-sm">My Water Orders &amp; Delivery Status</h3>
+                    <p class="text-[11px] text-slate-400">Track deliveries, view receipts, cancel pending, or reorder in 1 click</p>
+                  </div>
+
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" onclick="filterCustomerOrders('all')" id="my-filter-all" class="my-ord-filter text-xs px-2.5 py-1 rounded-lg bg-cyan-600 text-white font-semibold transition">All</button>
+                    <button type="button" onclick="filterCustomerOrders('active')" id="my-filter-active" class="my-ord-filter text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 hover:text-white font-semibold transition">Active</button>
+                    <button type="button" onclick="filterCustomerOrders('delivered')" id="my-filter-delivered" class="my-ord-filter text-xs px-2.5 py-1 rounded-lg bg-slate-900 text-slate-300 hover:text-white font-semibold transition">Delivered</button>
+                  </div>
+                </div>
+
+                <div class="overflow-y-auto overflow-x-auto max-h-[54vh]">
+                  <table class="w-full text-left text-sm">
+                    <thead class="bg-slate-950 text-[11px] text-slate-400 border-b border-slate-700 uppercase sticky top-0 z-10">
+                      <tr>
+                        <th class="py-3 px-4">Order</th>
+                        <th class="py-3 px-4">Items &amp; Address</th>
+                        <th class="py-3 px-4">Rider</th>
+                        <th class="py-3 px-4">Total &amp; Status</th>
+                        <th class="py-3 px-4 text-center">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="customer-my-orders-body" class="divide-y divide-slate-700/50"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CUSTOMER PROFILE & SAVED ADDRESS TAB -->
+        <section id="section-customer-profile" class="tab-content hidden space-y-5">
+          <div class="max-w-2xl mx-auto bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="p-5 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
+              <div>
+                <h3 class="font-bold text-white text-base">My Profile &amp; Saved Delivery Address</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Keep your phone number, landmark, and Google Maps pin updated for faster rider delivery</p>
+              </div>
+              <span class="bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs font-bold px-3 py-1 rounded-full">Customer Account</span>
+            </div>
+
+            <form onsubmit="handleCustomerProfileUpdate(event)" class="p-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Full Name</label>
+                  <input type="text" id="prof-fullname" required class="w-full bg-slate-900 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Phone Number (For SMS Alerts)</label>
+                  <input type="text" id="prof-phone" required placeholder="09XXXXXXXXX" class="w-full bg-slate-900 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Email Address (Login)</label>
+                <input type="email" id="prof-email" readonly class="w-full bg-slate-950 border border-slate-800 text-slate-400 text-sm px-4 py-2.5 rounded-xl cursor-not-allowed">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Default Delivery Address</label>
+                <input type="text" id="prof-address" required placeholder="Purok, Barangay, Municipality" class="w-full bg-slate-900 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">House Landmark</label>
+                  <input type="text" id="prof-landmark" placeholder="e.g. Near Brgy. Hall / Blue Gate" class="w-full bg-slate-900 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Google Maps Pin Link</label>
+                  <input type="url" id="prof-map" placeholder="https://maps.google.com/..." class="w-full bg-slate-900 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+                </div>
+              </div>
+
+              <div class="pt-2 flex justify-end gap-3">
+                <button type="button" onclick="switchTab('customer-portal')" class="bg-slate-900 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-bold px-4 py-2.5 rounded-xl transition">
+                  Back to Ordering
+                </button>
+                <button type="submit" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white text-xs font-bold px-6 py-2.5 rounded-xl shadow-lg shadow-cyan-500/20 transition">
+                  Save Profile Changes
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- RIDER PORTAL: ORDERS TO DELIVER + REALISTIC FIELD OPERATIONS -->
+        <section id="section-rider-portal" class="tab-content hidden space-y-5">
+          <!-- RIDER REMITTANCE NOTIFY BANNER -->
+          <div id="rider-remittance-notify-banner" class="hidden bg-emerald-500/10 border border-emerald-500/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <p id="rider-remittance-notify-text" class="text-xs font-bold text-emerald-300">Admin received your latest cash remittance!</p>
+            </div>
+            <span id="rider-remittance-status-pill" class="bg-slate-950 border border-slate-700 text-[11px] font-bold text-cyan-300 px-3 py-1 rounded-full">
+              Status Updated
+            </span>
+          </div>
+
+          <!-- KPI & CASH REMITTANCE CARDS -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Active Route Queue</p>
+              <h3 id="rider-stat-pending" class="text-2xl font-extrabold text-cyan-400 mt-1.5">0</h3>
+              <p class="mt-1.5 text-xs text-slate-400">Orders assigned to you</p>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Completed Deliveries</p>
+              <h3 id="rider-stat-completed" class="text-2xl font-extrabold text-emerald-400 mt-1.5">0</h3>
+              <p id="rider-stat-empties" class="mt-1.5 text-xs text-emerald-400/90 font-medium">0 empty gallons returned</p>
+            </div>
+
+            <div class="bg-slate-800/80 border border-amber-500/30 p-4 rounded-2xl flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-300">COD Cash on Hand</p>
+                  <span id="rider-cod-badge" class="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-bold px-2 py-0.5 rounded-full">Unremitted</span>
+                </div>
+                <h3 id="rider-stat-cod-hand" class="text-2xl font-extrabold text-amber-400 mt-1.5">PHP 0.00</h3>
+              </div>
+              <button type="button" onclick="handleRiderCashRemittance()" class="mt-2.5 w-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/40 text-[11px] font-bold py-1.5 rounded-lg transition">
+                Remit Cash to Station
+              </button>
+            </div>
+
+            <div class="bg-slate-800/80 border border-slate-700/60 p-4 rounded-2xl">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Total COD Collected</p>
+              <h3 id="rider-stat-cod" class="text-2xl font-extrabold text-white mt-1.5">PHP 0.00</h3>
+              <p class="mt-1.5 text-xs text-slate-400">All completed COD orders</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl p-5">
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
+              <div>
+                <h3 class="font-bold text-white text-base">List of Orders to be Delivered</h3>
+                <p class="text-xs text-slate-400">Call customer, send arrival alert, log empty gallons collected, or report delivery issues</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="switchTab('rider-history')" class="bg-slate-900 hover:bg-slate-700 border border-slate-700 text-cyan-400 text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  View Delivery History
+                </button>
+                <button type="button" onclick="syncWithBackend()" class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-semibold px-3.5 py-2 rounded-xl transition">
+                  Refresh List
+                </button>
+              </div>
+            </div>
+
+            <div id="rider-orders-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          </div>
+        </section>
+
+        <!-- RIDER PORTAL: DELIVERY HISTORY LOG -->
+        <section id="section-rider-history" class="tab-content hidden space-y-6">
+          <div class="bg-slate-800/80 border border-slate-700/60 rounded-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-700/80 flex flex-wrap justify-between items-center gap-3 bg-slate-900/50">
+              <div>
+                <h3 class="font-bold text-white text-base">My Completed Delivery Log &amp; Remittance Record</h3>
+                <p class="text-xs text-slate-400">Record of delivered orders, empty gallons collected, and delivery remarks</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="rider-history-remitted" class="bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs font-bold px-3 py-1 rounded-full">Received by Admin: PHP 0.00</span>
+                <span id="rider-history-count" class="bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-xs font-bold px-3 py-1 rounded-full">0 Delivered</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead class="bg-slate-900/80 text-xs text-slate-400 border-b border-slate-700 uppercase">
+                  <tr>
+                    <th class="py-3.5 px-4">Order ID</th>
+                    <th class="py-3.5 px-4">Customer &amp; Address</th>
+                    <th class="py-3.5 px-4">Items &amp; Empty Swap</th>
+                    <th class="py-3.5 px-4">Delivery Remarks</th>
+                    <th class="py-3.5 px-4">Payment</th>
+                    <th class="py-3.5 px-4 text-right">Amount</th>
+                    <th class="py-3.5 px-4 text-center">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="rider-history-table-body" class="divide-y divide-slate-700/50"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL: RIDER COMPLETE DELIVERY (EMPTY GALLONS + PROOF REMARK) -->
+  <div id="modal-rider-complete" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <div>
+          <h3 id="complete-modal-title" class="font-extrabold text-emerald-400 text-lg">Complete Order #0</h3>
+          <p class="text-xs text-slate-400">Confirm container swap &amp; payment collection</p>
+        </div>
+        <button type="button" onclick="closeRiderCompleteModal()" class="text-slate-400 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 transition">
+          Close
+        </button>
+      </div>
+
+      <form onsubmit="submitRiderCompleteDelivery(event)" class="p-5 space-y-4">
+        <input type="hidden" id="complete-order-id">
+
+        <div class="bg-slate-950 border border-slate-800 p-3.5 rounded-xl space-y-1">
+          <p id="complete-customer-info" class="font-bold text-white text-sm">Customer Name</p>
+          <p id="complete-items-info" class="text-xs text-cyan-300">Items</p>
+          <p id="complete-payment-info" class="text-xs font-extrabold text-amber-400 pt-1">Collect Cash: PHP 0.00</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Empty Gallons Returned / Swapped</label>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="adjustEmptyGallonCount(-1)" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-lg transition">-</button>
+            <input type="number" id="complete-empty-gallons" min="0" value="2" class="flex-1 bg-slate-800 border border-slate-700 text-white text-center font-extrabold text-base py-2 rounded-xl outline-none focus:border-emerald-500">
+            <button type="button" onclick="adjustEmptyGallonCount(1)" class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-lg transition">+</button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1">Verify empty 5-gallon containers collected from customer (0 if new bottle purchase).</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Delivery Proof / Handover Remark</label>
+          <select id="complete-remark-preset" onchange="applyCompleteRemarkPreset()" class="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3.5 py-2.5 mb-2 outline-none focus:border-emerald-500">
+            <option value="Handed directly to customer • Exact payment received">Handed directly to customer • Exact payment received</option>
+            <option value="Received by family member / household helper">Received by family member / household helper</option>
+            <option value="Left at designated gate / porch as instructed">Left at designated gate / porch as instructed</option>
+            <option value="GCash payment verified on customer phone">GCash payment verified on customer phone</option>
+          </select>
+          <input type="text" id="complete-remark-note" placeholder="Optional custom handover note..." class="w-full bg-slate-800 border border-slate-700 text-white text-xs px-3.5 py-2.5 rounded-xl outline-none focus:border-emerald-500">
+        </div>
+
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-emerald-600/20 transition">
+          Confirm &amp; Mark Delivered
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: RIDER UNABLE TO DELIVER / DELIVERY ISSUE -->
+  <div id="modal-rider-issue" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <div>
+          <h3 id="issue-modal-title" class="font-extrabold text-rose-400 text-lg">Report Delivery Issue</h3>
+          <p class="text-xs text-slate-400">Log failed attempt so station can reschedule or follow up</p>
+        </div>
+        <button type="button" onclick="closeRiderIssueModal()" class="text-slate-400 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 transition">
+          Close
+        </button>
+      </div>
+
+      <form onsubmit="submitRiderDeliveryIssue(event)" class="p-5 space-y-4">
+        <input type="hidden" id="issue-order-id">
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Reason Unable to Deliver</label>
+          <select id="issue-reason-select" required class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3.5 py-2.5 outline-none focus:border-rose-500">
+            <option value="Customer Not Home / Gate Locked">Customer Not Home / Gate Locked</option>
+            <option value="Customer Unreachable via Phone">Customer Unreachable via Phone</option>
+            <option value="Customer Requested Reschedule">Customer Requested Reschedule</option>
+            <option value="Wrong / Incomplete Delivery Address">Wrong / Incomplete Delivery Address</option>
+            <option value="Heavy Rain / Road Obstruction">Heavy Rain / Road Obstruction</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1.5">Additional Details (Optional)</label>
+          <input type="text" id="issue-details-input" placeholder="e.g. Called twice, will retry at 3:00 PM" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 rounded-xl outline-none focus:border-rose-500">
+        </div>
+
+        <button type="submit" class="w-full bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 rounded-xl shadow-lg shadow-rose-600/20 transition">
+          Submit Issue &amp; Return Order to Queue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ORDER RECEIPT / DETAILS -->
+  <div id="modal-order-details" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <div>
+          <h3 id="detail-order-id" class="font-extrabold text-cyan-400 text-lg">Order #0</h3>
+          <p class="text-[11px] text-slate-400">AquaSync Official Order Receipt</p>
+        </div>
+        <button type="button" onclick="closeOrderDetailsModal()" class="text-slate-400 hover:text-white text-sm font-bold">Close</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-sm">
+        <div class="flex justify-between items-center bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+          <span class="text-xs text-slate-400 uppercase font-semibold">Order Status</span>
+          <span id="detail-status"></span>
+        </div>
+
+        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-1.5">
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Customer &amp; Delivery Address</p>
+          <p id="detail-customer-name" class="font-bold text-white text-base">Customer Name</p>
+          <p id="detail-customer-phone" class="text-xs text-cyan-300 font-mono">09XXXXXXXXX</p>
+          <p id="detail-customer-address" class="text-xs text-slate-300 pt-1">Address</p>
+        </div>
+
+        <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 space-y-2">
+          <p class="text-[11px] text-slate-400 uppercase font-semibold">Items Purchased</p>
+          <p id="detail-items-summary" class="font-bold text-white text-sm">Items</p>
+          <div class="border-t border-slate-800 pt-2 flex justify-between text-xs">
+            <span class="text-slate-400">Order Type:</span>
+            <span id="detail-order-type" class="text-slate-200 font-semibold uppercase">Delivery</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Payment Method:</span>
+            <span id="detail-payment-method" class="text-amber-400 font-bold uppercase">Cash</span>
+          </div>
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400">Assigned Rider:</span>
+            <span id="detail-rider-name" class="text-cyan-300 font-semibold">Unassigned</span>
+          </div>
+        </div>
+
+        <div class="bg-emerald-500/10 border border-emerald-500/30 p-3.5 rounded-xl flex justify-between items-center">
+          <span class="text-xs font-bold text-emerald-300 uppercase">Total Amount</span>
+          <span id="detail-total-amount" class="text-xl font-extrabold text-emerald-400">PHP 0.00</span>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-950 border-t border-slate-800">
+        <button type="button" onclick="closeOrderDetailsModal()" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2.5 rounded-xl text-sm transition">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD RIDER -->
+  <div id="modal-add-rider" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <h3 class="font-bold text-white text-lg">Add Rider / Deliverer</h3>
+        <button type="button" onclick="closeAddRiderModal()" class="text-slate-400 hover:text-white text-sm font-bold">Close</button>
+      </div>
+      <form id="form-add-rider" onsubmit="handleAddRiderSubmit(event)" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Rider Full Name</label>
+          <input type="text" id="rider-name" required placeholder="e.g. Mark Anthony" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Email (For Login)</label>
+          <input type="email" id="rider-email" required placeholder="rider@aquasync.com" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Phone Number</label>
+          <input type="text" id="rider-phone" required placeholder="09XXXXXXXXX" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Password</label>
+          <input type="password" id="rider-password" required placeholder="Create rider password" class="w-full bg-slate-800 border border-slate-700 text-white text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+        </div>
+        <button type="submit" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-3 rounded-xl transition shadow-lg mt-2">
+          Save Rider Account
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: NEW ORDER -->
+  <div id="modal-order" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="p-5 border-b border-slate-800 flex justify-between items-center bg-slate-950">
+        <h3 class="font-bold text-white text-lg">Place Water Order</h3>
+        <button type="button" onclick="closeNewOrderModal()" class="text-slate-400 hover:text-white text-sm font-bold">Close</button>
+      </div>
+      <form onsubmit="handleOrderSubmit(event)" class="p-5 space-y-4 overflow-y-auto flex-1">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Delivered To (Select Customer)</label>
+          <select id="order-customer-select" required class="w-full bg-slate-800 border border-slate-700 text-slate-100 text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Assign Deliverer (Rider)</label>
+          <select id="order-rider-select" class="w-full bg-slate-800 border border-slate-700 text-slate-100 text-sm rounded-xl p-2.5 outline-none focus:border-cyan-500">
+            <option value="">-- Unassigned (Assign Later) --</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <p class="text-xs font-semibold text-white">5-Gal Refill (PHP 35)</p>
+            <input type="number" id="qty-refill" min="0" value="1" onchange="calculateOrderTotal()" class="mt-1.5 w-full bg-slate-800 border border-slate-700 text-white text-center rounded-lg p-1.5 font-bold">
+          </div>
+          <div class="bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <p class="text-xs font-semibold text-white">New Bottle (PHP 250)</p>
+            <input type="number" id="qty-new-container" min="0" value="0" onchange="calculateOrderTotal()" class="mt-1.5 w-full bg-slate-800 border border-slate-700 text-white text-center rounded-lg p-1.5 font-bold">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Fulfillment</label>
+            <select id="order-type-select" class="w-full bg-slate-800 border border-slate-700 text-slate-100 text-sm rounded-xl p-2.5 outline-none">
+              <option value="delivery">Home Delivery</option>
+              <option value="pickup">Store Pick-up</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Payment</label>
+            <select id="order-payment-select" class="w-full bg-slate-800 border border-slate-700 text-slate-100 text-sm rounded-xl p-2.5 outline-none">
+              <option value="cash">Cash on Delivery</option>
+              <option value="gcash">GCash</option>
+            </select>
+          </div>
+        </div>
+        <div class="bg-slate-950 border border-cyan-500/40 text-cyan-400 text-base font-extrabold rounded-xl p-2.5 text-center" id="modal-calculated-total">
+          PHP 35.00
+        </div>
+        <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold py-3 rounded-xl transition">
+          Confirm &amp; Submit Order
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD CUSTOMER -->
+  <div id="modal-customer" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-2xl shadow-2xl shadow-black/50 overflow-hidden">
+      <div class="p-5 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="text-left">
+          <h3 class="font-extrabold text-white text-xl tracking-wide">Add Customer</h3>
+          <p class="text-xs text-cyan-400 uppercase tracking-wider mt-0.5">Register customer profile &amp; address</p>
+        </div>
+        <button type="button" onclick="closeCustomerModal()" class="text-slate-400 hover:text-white text-xs font-bold px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 transition">
+          Close
+        </button>
+      </div>
+
+      <form id="form-new-customer" onsubmit="handleCustomerSubmit(event)" autocomplete="off" class="p-6 space-y-3.5 max-h-[75vh] overflow-y-auto">
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Full Name</label>
+          <input type="text" id="cust-fullname" required placeholder="e.g. Juan Dela Cruz" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Email Address</label>
+            <input type="email" id="cust-email" placeholder="you@gmail.com" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Phone Number</label>
+            <input type="text" id="cust-phone" required placeholder="09XXXXXXXXX" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Complete Delivery Address</label>
+          <input type="text" id="cust-address" required placeholder="Purok, Barangay, Municipality" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-4 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Landmark</label>
+            <input type="text" id="cust-landmark" placeholder="e.g. Near Brgy. Hall" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-300 uppercase mb-1">Google Maps Link</label>
+            <input type="url" id="cust-map" placeholder="Paste Google Maps URL" class="w-full bg-slate-800 border border-slate-700 text-white text-sm px-3.5 py-2.5 rounded-xl outline-none focus:border-cyan-500">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white font-bold py-3 rounded-xl shadow-lg shadow-cyan-500/20 transition mt-2">
+          Save Customer
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    const API_BASE = 'http://localhost:5000/api';
+
+    let currentUser = null;
+    let state = {
+      customers: [],
+      orders: [],
+      riders: [],
+      remittances: [],
+      notifications: [],
+      currentFilter: 'all',
+      myOrdersFilter: 'all',
+      assignSubTab: 'unassigned'
+    };
+
+    function getRiderDutyMap() {
+      return JSON.parse(localStorage.getItem('aquasync_rider_duty') || '{}');
+    }
+    function isRiderOnDuty(riderId) {
+      const map = getRiderDutyMap();
+      return map[riderId] !== false;
+    }
+    function getDeliveryLogsMap() {
+      return JSON.parse(localStorage.getItem('aquasync_delivery_logs') || '{}');
+    }
+    function saveDeliveryLog(orderId, payload) {
+      const logs = getDeliveryLogsMap();
+      logs[orderId] = { ...(logs[orderId] || {}), ...payload, updated_at: new Date().toISOString() };
+      localStorage.setItem('aquasync_delivery_logs', JSON.stringify(logs));
+    }
+
+    function getAccountedCodOrderIds(riderId) {
+      const set = new Set();
+      state.remittances
+        .filter(r => Number(r.rider_id) === Number(riderId))
+        .forEach(r => {
+          try {
+            const ids = JSON.parse(r.order_ids_json || '[]');
+            if (Array.isArray(ids)) ids.forEach(id => set.add(Number(id)));
+          } catch (e) {}
+        });
+      return set;
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const saved = localStorage.getItem('aquasync_user');
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        enterAppForRole(currentUser);
+      }
+      calcCustomerTotal();
+    });
+
+    function togglePasswordVisibility(inputId, btnId) {
+      const input = document.getElementById(inputId);
+      const btn = document.getElementById(btnId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.innerText = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.innerText = 'Show';
+      }
+    }
+
+    function openForgotPasswordModal() {
+      const loginEmail = document.getElementById('login-email')?.value.trim();
+      if (loginEmail) {
+        document.getElementById('fp-email').value = loginEmail;
+      }
+      document.getElementById('modal-forgot-password').classList.remove('hidden');
+    }
+
+    function closeForgotPasswordModal() {
+      document.getElementById('modal-forgot-password').classList.add('hidden');
+      document.getElementById('form-forgot-password').reset();
+    }
+
+    async function handleForgotPasswordSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('fp-email').value.trim();
+      const phone = document.getElementById('fp-phone').value.trim();
+      const newPassword = document.getElementById('fp-new-password').value;
+      const confirmPassword = document.getElementById('fp-confirm-password').value;
+
+      if (newPassword.length < 4) {
+        showToast('New password must be at least 4 characters.', true);
+        return;
+      }
+      if (newPassword !== confirmPassword) {
+        showToast('New passwords do not match!', true);
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/reset-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, phone, new_password: newPassword })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          showToast(data.error || 'Could not reset password. Check email & phone.', true);
+          return;
+        }
+
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-password').value = '';
+        closeForgotPasswordModal();
+        showToast('Password reset successful! You can now sign in with your new password.');
+      } catch (err) {
+        showToast('Server error while resetting password.', true);
+      }
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('form-login');
+      const regForm = document.getElementById('form-register');
+      const btnLogin = document.getElementById('tab-btn-login');
+      const btnReg = document.getElementById('tab-btn-register');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        btnLogin.className = 'py-3.5 text-cyan-400 border-b-2 border-cyan-400 bg-slate-900/50 transition text-center';
+        btnReg.className = 'py-3.5 text-slate-400 hover:text-white transition text-center';
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        btnReg.className = 'py-3.5 text-cyan-400 border-b-2 border-cyan-400 bg-slate-900/50 transition text-center';
+        btnLogin.className = 'py-3.5 text-slate-400 hover:text-white transition text-center';
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Invalid email or password', true);
+          return;
+        }
+        currentUser = data.user;
+        localStorage.setItem('aquasync_user', JSON.stringify(currentUser));
+        enterAppForRole(currentUser);
+        showToast(`Welcome back, ${currentUser.full_name}!`);
+      } catch (err) {
+        showToast('Cannot connect to server. Make sure node server.js is running.', true);
+      }
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const password = document.getElementById('reg-password').value;
+      const confirmPassword = document.getElementById('reg-confirm-password').value;
+
+      if (password !== confirmPassword) {
+        showToast('Passwords do not match! Please check again.', true);
+        return;
+      }
+
+      const payload = {
+        full_name: document.getElementById('reg-name').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        phone: document.getElementById('reg-phone').value.trim(),
+        password: password,
+        address: document.getElementById('reg-address').value.trim(),
+        landmarks: document.getElementById('reg-landmark').value.trim(),
+        map_link: document.getElementById('reg-map').value.trim()
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/auth/register`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Registration failed', true);
+          return;
+        }
+        currentUser = data.user;
+        localStorage.setItem('aquasync_user', JSON.stringify(currentUser));
+        enterAppForRole(currentUser);
+        showToast('Account registered! Confirmation email sent.');
+      } catch (err) {
+        showToast('Server error during registration.', true);
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('aquasync_user');
+      currentUser = null;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      switchAuthTab('login');
+    }
+
+    function enterAppForRole(user) {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('active-user-name').innerText = user.full_name;
+      document.getElementById('active-user-role').innerText = user.role;
+      document.getElementById('role-badge-sidebar').innerText = user.role.toUpperCase() + ' PORTAL';
+
+      document.getElementById('nav-group-owner').classList.add('hidden');
+      document.getElementById('nav-group-customer').classList.add('hidden');
+      document.getElementById('nav-group-rider').classList.add('hidden');
+      document.getElementById('owner-header-actions').classList.add('hidden');
+      document.getElementById('rider-header-actions').classList.add('hidden');
+
+      if (user.role === 'owner' || user.role === 'admin') {
+        document.getElementById('nav-group-owner').classList.remove('hidden');
+        document.getElementById('owner-header-actions').classList.remove('hidden');
+        switchTab('dashboard');
+      } else if (user.role === 'customer') {
+        document.getElementById('nav-group-customer').classList.remove('hidden');
+        document.getElementById('cust-order-address').value = user.address || '';
+        populateCustomerProfileForm();
+        switchTab('customer-portal');
+      } else if (user.role === 'rider') {
+        document.getElementById('nav-group-rider').classList.remove('hidden');
+        document.getElementById('rider-header-actions').classList.remove('hidden');
+        updateRiderDutyHeaderUI();
+        switchTab('rider-portal');
+      }
+
+      syncWithBackend();
+    }
+
+    function toggleRiderDutyStatus() {
+      if (!currentUser || currentUser.role !== 'rider') return;
+      const map = getRiderDutyMap();
+      const nextState = !isRiderOnDuty(currentUser.user_id);
+      map[currentUser.user_id] = nextState;
+      localStorage.setItem('aquasync_rider_duty', JSON.stringify(map));
+      updateRiderDutyHeaderUI();
+      showToast(nextState ? 'You are now ON DUTY and available for routes.' : 'You are now OFF DUTY.');
+    }
+
+    function updateRiderDutyHeaderUI() {
+      if (!currentUser) return;
+      const onDuty = isRiderOnDuty(currentUser.user_id);
+      const dot = document.getElementById('rider-duty-dot');
+      const label = document.getElementById('rider-duty-label');
+      const btn = document.getElementById('rider-duty-toggle-btn');
+
+      if (onDuty) {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+        label.className = 'text-xs font-extrabold text-emerald-400 uppercase tracking-wider';
+        label.innerText = 'ON DUTY';
+        btn.innerText = 'Go Off Duty';
+      } else {
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500';
+        label.className = 'text-xs font-extrabold text-slate-400 uppercase tracking-wider';
+        label.innerText = 'OFF DUTY';
+        btn.innerText = 'Go On Duty';
+      }
+    }
+
+    function populateCustomerProfileForm() {
+      if (!currentUser) return;
+      if (document.getElementById('prof-fullname')) {
+        document.getElementById('prof-fullname').value = currentUser.full_name || '';
+        document.getElementById('prof-phone').value = currentUser.phone || '';
+        document.getElementById('prof-email').value = currentUser.email || '';
+        document.getElementById('prof-address').value = currentUser.address || '';
+        document.getElementById('prof-landmark').value = currentUser.landmarks || '';
+        document.getElementById('prof-map').value = currentUser.map_link || '';
+      }
+    }
+
+    async function handleCustomerProfileUpdate(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+
+      const updatedPayload = {
+        full_name: document.getElementById('prof-fullname').value.trim(),
+        phone: document.getElementById('prof-phone').value.trim(),
+        address: document.getElementById('prof-address').value.trim(),
+        landmarks: document.getElementById('prof-landmark').value.trim(),
+        map_link: document.getElementById('prof-map').value.trim()
+      };
+
+      try {
+        await fetch(`${API_BASE}/customers/${currentUser.customer_id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(updatedPayload)
+        });
+      } catch (err) {}
+
+      currentUser = { ...currentUser, ...updatedPayload };
+      localStorage.setItem('aquasync_user', JSON.stringify(currentUser));
+      document.getElementById('active-user-name').innerText = currentUser.full_name;
+      document.getElementById('cust-order-address').value = currentUser.address;
+      showToast('Profile & default delivery address saved!');
+      syncWithBackend();
+    }
+
+    async function syncWithBackend() {
+      try {
+        const requests = [
+          fetch(`${API_BASE}/customers`),
+          fetch(`${API_BASE}/orders`),
+          fetch(`${API_BASE}/auth/riders`),
+          fetch(`${API_BASE}/remittances`)
+        ];
+
+        const [resCust, resOrders, resRiders, resRemit] = await Promise.all(requests);
+
+        if (resCust.ok) state.customers = await resCust.json();
+        if (resOrders.ok) state.orders = await resOrders.json();
+        if (resRiders.ok) state.riders = await resRiders.json();
+        if (resRemit.ok) state.remittances = await resRemit.json();
+
+        if (currentUser && currentUser.role === 'customer' && currentUser.customer_id) {
+          const freshCust = state.customers.find(c => Number(c.customer_id) === Number(currentUser.customer_id));
+          if (freshCust) {
+            currentUser.landmarks = currentUser.landmarks || freshCust.landmarks || '';
+            currentUser.map_link = currentUser.map_link || freshCust.map_link || '';
+            populateCustomerProfileForm();
+          }
+        }
+
+        if (currentUser && (currentUser.role === 'owner' || currentUser.role === 'admin')) {
+          const resNotif = await fetch(`${API_BASE}/notifications`);
+          if (resNotif.ok) state.notifications = await resNotif.json();
+        } else if (currentUser && currentUser.customer_id) {
+          const resNotif = await fetch(`${API_BASE}/notifications/${currentUser.customer_id}`);
+          if (resNotif.ok) state.notifications = await resNotif.json();
+        }
+      } catch (e) {
+        console.warn('Sync warning:', e);
+      }
+      renderAllSections();
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.remove('bg-cyan-600/20', 'border', 'border-cyan-500/30', 'text-white');
+      });
+
+      const targetSection = document.getElementById(`section-${tabId}`);
+      if (targetSection) targetSection.classList.remove('hidden');
+
+      const activeNav = document.getElementById(`nav-${tabId}`);
+      if (activeNav) activeNav.classList.add('bg-cyan-600/20', 'border', 'border-cyan-500/30', 'text-white');
+
+      const titles = {
+        dashboard: 'Dashboard',
+        orders: 'Orders',
+        'assign-riders': 'Delivery Assignment',
+        delivery: 'Delivery Tracking',
+        riders: 'Riders & Cash Remittance',
+        customers: 'Customers',
+        notifications: 'Notification Logs',
+        'customer-portal': 'Online Water Ordering',
+        'customer-profile': 'My Profile & Address',
+        'rider-portal': 'Delivery Queue & Navigation',
+        'rider-history': 'Delivery History'
+      };
+      document.getElementById('page-title').innerText = titles[tabId] || 'AquaSync';
+    }
+
+    function renderAllSections() {
+      renderStats();
+      renderRecentOrders();
+      renderOrdersTable();
+      renderAssignRidersTable();
+      renderDeliveryBoard();
+      renderRidersTable();
+      renderAdminRemittances();
+      renderCustomersTable();
+      renderCustomerMyOrders();
+      renderRiderOrders();
+      renderNotifications();
+      populateDropdowns();
+    }
+
+    function formatItemsSummary(order) {
+      if (order.items_summary) return order.items_summary;
+      const amt = Number(order.total_amount || 0);
+      if (amt > 0 && amt % 35 === 0) {
+        const count = amt / 35;
+        return `${count}x 5-Gallon Purified Refill`;
+      }
+      return 'Purified Water Refill / Container Order';
+    }
+
+    function estimateExpectedEmptyGallons(order) {
+      const summary = formatItemsSummary(order);
+      const refillMatch = summary.match(/(\d+)x\s*(?:5-Gallon Purified\s*)?Refill/i);
+      if (refillMatch) return parseInt(refillMatch[1], 10);
+      const amt = Number(order.total_amount || 0);
+      if (amt > 0 && amt % 35 === 0) return Math.round(amt / 35);
+      return 0;
+    }
+
+    function getRiderWorkload(riderUserId) {
+      const outOrders = state.orders.filter(
+        o => Number(o.delivery_staff_id) === Number(riderUserId) && o.order_status === 'out_for_delivery'
+      );
+      const queuedOrders = state.orders.filter(
+        o => Number(o.delivery_staff_id) === Number(riderUserId) && (o.order_status === 'pending' || o.order_status === 'preparing')
+      );
+      const onDuty = isRiderOnDuty(riderUserId);
+      return {
+        outOrders,
+        queuedOrders,
+        onDuty,
+        isAvailable: onDuty && outOrders.length === 0 && queuedOrders.length === 0
+      };
+    }
+
+    function renderStats() {
+      document.getElementById('stat-total-orders').innerText = state.orders.length;
+      const totalRev = state.orders
+        .filter(o => o.order_status === 'delivered' || o.payment_status === 'paid')
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+      document.getElementById('stat-revenue').innerText = `PHP ${totalRev.toFixed(2)}`;
+      document.getElementById('stat-total-riders').innerText = state.riders.length;
+      const outCount = state.orders.filter(o => o.order_status === 'out_for_delivery').length;
+      document.getElementById('stat-out-delivery').innerText = outCount;
+      document.getElementById('badge-pending').innerText = state.orders.filter(o => o.order_status === 'pending').length;
+      document.getElementById('badge-unassigned').innerText = state.orders.filter(o => o.order_status !== 'delivered' && o.order_status !== 'cancelled' && !o.delivery_staff_id).length;
+      document.getElementById('badge-notifs').innerText = state.notifications.length;
+
+      const pendingRemits = state.remittances.filter(r => r.status === 'pending');
+      if (document.getElementById('badge-remittances')) {
+        document.getElementById('badge-remittances').innerText = pendingRemits.length;
+      }
+
+      const adminBanner = document.getElementById('admin-remittance-notify-banner');
+      if (adminBanner && currentUser && (currentUser.role === 'owner' || currentUser.role === 'admin')) {
+        if (pendingRemits.length > 0) {
+          const totalPendingCash = pendingRemits.reduce((sum, r) => sum + Number(r.amount || 0), 0);
+          adminBanner.classList.remove('hidden');
+          document.getElementById('admin-remittance-notify-text').innerText =
+            `NOTIFY: ${pendingRemits.length} pending cash remittance(s) totaling PHP ${totalPendingCash.toFixed(2)} waiting for your confirmation.`;
+        } else {
+          adminBanner.classList.add('hidden');
+        }
+      }
+
+      if (document.getElementById('badge-cust-notifs')) {
+        document.getElementById('badge-cust-notifs').innerText = state.notifications.length;
+      }
+    }
+
+    function renderAdminRemittances() {
+      const tbody = document.getElementById('admin-remittances-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      if (state.remittances.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500 text-xs">No rider cash remittances submitted yet.</td></tr>`;
+        return;
+      }
+
+      state.remittances.forEach(rem => {
+        const isReceived = rem.status === 'received';
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3.5 px-4 font-bold text-cyan-400">#R-${rem.remittance_id}</td>
+            <td class="py-3.5 px-4">
+              <p class="font-bold text-white">${rem.rider_name}</p>
+              <p class="text-[11px] text-slate-400">${rem.created_at ? new Date(rem.created_at).toLocaleString() : 'Just now'}</p>
+            </td>
+            <td class="py-3.5 px-4 text-xs text-slate-300 font-semibold">${rem.order_count || 0} COD Orders</td>
+            <td class="py-3.5 px-4 text-right font-extrabold text-amber-400">PHP ${Number(rem.amount || 0).toFixed(2)}</td>
+            <td class="py-3.5 px-4 text-xs">
+              ${isReceived ? `
+                <span class="inline-block bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+                  RECEIVED &amp; NOTIFIED
+                </span>
+                <p class="text-[11px] text-emerald-400/90 mt-1">Confirmed by ${rem.confirmed_by || 'Admin'}</p>
+              ` : `
+                <span class="inline-block bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+                  PENDING VERIFICATION
+                </span>
+              `}
+            </td>
+            <td class="py-3.5 px-4 text-center">
+              ${isReceived ? `
+                <span class="text-xs font-semibold text-emerald-400">Verified</span>
+              ` : `
+                <button type="button" onclick="confirmRiderRemittance(${rem.remittance_id}, '${(rem.rider_name || 'Rider').replace(/'/g, "\\'")}', ${Number(rem.amount || 0)})" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-1.5 rounded-xl transition">
+                  Confirm Received &amp; Notify
+                </button>
+              `}
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function confirmRiderRemittance(remittanceId, riderName, amount) {
+      if (!confirm(`Confirm that Admin received PHP ${Number(amount).toFixed(2)} remittance from ${riderName} and send notify?`)) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/remittances/${remittanceId}/confirm`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ confirmed_by: currentUser?.full_name || 'Owner / Admin' })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to confirm remittance.', true);
+          return;
+        }
+        showToast(`NOTIFY: Received PHP ${Number(amount).toFixed(2)} remittance from ${riderName}!`);
+        syncWithBackend();
+      } catch (err) {
+        showToast('Server error while confirming remittance.', true);
+      }
+    }
+
+    function renderRecentOrders() {
+      const tbody = document.getElementById('dashboard-recent-orders-body');
+      tbody.innerHTML = '';
+      const recent = state.orders.slice(0, 5);
+      if (recent.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-4 text-center text-slate-500">No orders yet.</td></tr>`;
+        return;
+      }
+      recent.forEach(o => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3 px-3 font-bold text-cyan-400">#${o.order_id}</td>
+            <td class="py-3 px-3 font-medium text-white">${o.customer_name}</td>
+            <td class="py-3 px-3 text-slate-300 text-xs">${o.deliverer_name || 'Unassigned'}</td>
+            <td class="py-3 px-3">${getStatusBadge(o.order_status)}</td>
+            <td class="py-3 px-3 text-right font-bold text-emerald-400">PHP ${Number(o.total_amount).toFixed(2)}</td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById('orders-table-body');
+      const query = (document.getElementById('order-search')?.value || '').toLowerCase();
+      tbody.innerHTML = '';
+
+      const activeOrdersCount = state.orders.filter(o => o.order_status !== 'delivered' && o.order_status !== 'cancelled').length;
+      const completedSales = state.orders
+        .filter(o => o.order_status === 'delivered')
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+      if (document.getElementById('ord-stat-total')) {
+        document.getElementById('ord-stat-total').innerText = state.orders.length;
+        document.getElementById('ord-stat-active').innerText = activeOrdersCount;
+        document.getElementById('ord-stat-sales').innerText = `PHP ${completedSales.toFixed(2)}`;
+      }
+
+      const filtered = state.orders.filter(o => {
+        const matchSearch =
+          String(o.order_id).includes(query) ||
+          (o.customer_name && o.customer_name.toLowerCase().includes(query)) ||
+          (o.deliverer_name && o.deliverer_name.toLowerCase().includes(query));
+        const matchStatus = state.currentFilter === 'all' || o.order_status === state.currentFilter;
+        return matchSearch && matchStatus;
+      });
+
+      if (document.getElementById('orders-showing-count')) {
+        document.getElementById('orders-showing-count').innerText = `Showing ${filtered.length} of ${state.orders.length}`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-500 text-xs">No orders found matching your filter.</td></tr>`;
+        return;
+      }
+
+      const logsMap = getDeliveryLogsMap();
+
+      filtered.forEach(o => {
+        const isGCash = (o.payment_method || 'cash').toLowerCase() === 'gcash';
+        const logInfo = logsMap[o.order_id];
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4">
+              <span class="font-bold text-cyan-400">#${String(o.order_id).padStart(3, '0')}</span>
+              <p class="text-[10px] text-slate-400 uppercase mt-0.5">${(o.order_type || 'delivery').replace(/_/g, ' ')}</p>
+            </td>
+            <td class="py-3 px-4">
+              <p class="font-bold text-white leading-tight">${o.customer_name}</p>
+              <p class="text-xs text-slate-400 truncate max-w-[230px] mt-0.5">${o.address || 'No address'}</p>
+              ${logInfo && logInfo.issue ? `<p class="text-[11px] text-rose-400 font-semibold mt-0.5">Issue: ${logInfo.issue}</p>` : ''}
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <p class="text-slate-200 font-medium">${formatItemsSummary(o)}</p>
+              <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded border ${isGCash ? 'bg-blue-500/10 text-blue-300 border-blue-500/30' : 'bg-amber-500/10 text-amber-300 border-amber-500/30'}">
+                ${isGCash ? 'GCASH' : 'CASH (COD)'}
+              </span>
+              ${logInfo && typeof logInfo.empty_gallons === 'number' ? `<span class="ml-1 inline-block text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/30">Swap: ${logInfo.empty_gallons} empty</span>` : ''}
+            </td>
+            <td class="py-3 px-4 text-xs font-semibold ${o.deliverer_name ? 'text-cyan-300' : 'text-slate-500'}">
+              ${o.deliverer_name || 'Unassigned'}
+            </td>
+            <td class="py-3 px-4">
+              <p class="font-extrabold text-emerald-400 text-sm">PHP ${Number(o.total_amount).toFixed(2)}</p>
+              <div class="mt-1">${getStatusBadge(o.order_status)}</div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <button type="button" onclick="openOrderDetailsModal(${o.order_id})" class="bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition">
+                View Receipt
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function openOrderDetailsModal(orderId) {
+      const order = state.orders.find(o => Number(o.order_id) === Number(orderId));
+      if (!order) return;
+
+      document.getElementById('detail-order-id').innerText = `Order #${order.order_id}`;
+      document.getElementById('detail-status').innerHTML = getStatusBadge(order.order_status);
+      document.getElementById('detail-customer-name').innerText = order.customer_name || (currentUser ? currentUser.full_name : 'Customer');
+      document.getElementById('detail-customer-phone').innerText = order.phone || (currentUser ? currentUser.phone : 'No contact number');
+      document.getElementById('detail-customer-address').innerText = order.address || (currentUser ? currentUser.address : 'No address provided');
+      document.getElementById('detail-items-summary').innerText = formatItemsSummary(order);
+      document.getElementById('detail-order-type').innerText = (order.order_type || 'Delivery').replace(/_/g, ' ');
+      document.getElementById('detail-payment-method').innerText = (order.payment_method || 'Cash on Delivery (COD)').toUpperCase();
+      document.getElementById('detail-rider-name').innerText = order.deliverer_name || 'Unassigned';
+      document.getElementById('detail-total-amount').innerText = `PHP ${Number(order.total_amount || 0).toFixed(2)}`;
+
+      document.getElementById('modal-order-details').classList.remove('hidden');
+    }
+
+    function closeOrderDetailsModal() {
+      document.getElementById('modal-order-details').classList.add('hidden');
+    }
+
+    function switchAssignSubTab(subTab) {
+      state.assignSubTab = subTab;
+      const btnUnassigned = document.getElementById('subtab-unassigned');
+      const btnAssigned = document.getElementById('subtab-assigned');
+
+      if (subTab === 'unassigned') {
+        btnUnassigned.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-cyan-600 text-white transition flex items-center gap-2';
+        btnAssigned.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 hover:text-white transition flex items-center gap-2';
+      } else {
+        btnAssigned.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white transition flex items-center gap-2';
+        btnUnassigned.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-900 text-slate-400 hover:text-white transition flex items-center gap-2';
+      }
+      renderAssignRidersTable();
+    }
+
+    function renderLiveRiderStatusCards() {
+      const grid = document.getElementById('live-riders-status-grid');
+      if (!grid) return;
+      grid.innerHTML = '';
+
+      const sortedRiders = [...state.riders].sort((a, b) => a.user_id - b.user_id);
+      if (sortedRiders.length === 0) {
+        grid.innerHTML = `<p class="col-span-full text-xs text-slate-500 py-3 text-center">No riders registered yet. Click "+ Add Rider" above.</p>`;
+        document.getElementById('rider-avail-summary').innerText = '0 Available';
+        document.getElementById('rider-busy-summary').innerText = '0 Delivering';
+        return;
+      }
+
+      let availableCount = 0;
+      let deliveringCount = 0;
+
+      sortedRiders.forEach((r, idx) => {
+        const work = getRiderWorkload(r.user_id);
+        if (work.isAvailable) availableCount++;
+        if (work.outOrders.length > 0) deliveringCount++;
+
+        let statusBadge = '';
+        let detailHtml = '';
+
+        if (!work.onDuty) {
+          statusBadge = `<span class="bg-slate-800 text-slate-400 border border-slate-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">OFF DUTY</span>`;
+          detailHtml = `<p class="text-[11px] text-slate-500 mt-1.5">Rider currently off shift</p>`;
+        } else if (work.outOrders.length > 0) {
+          statusBadge = `<span class="bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">DELIVERING NOW (${work.outOrders.length})</span>`;
+          const activeList = work.outOrders.map(o => `#${o.order_id} (${o.customer_name})`).join(', ');
+          detailHtml = `<p class="text-[11px] text-cyan-300 mt-1.5 truncate" title="${activeList}">Delivering: ${activeList}</p>`;
+        } else if (work.queuedOrders.length > 0) {
+          statusBadge = `<span class="bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">ASSIGNED (${work.queuedOrders.length})</span>`;
+          const queuedList = work.queuedOrders.map(o => `#${o.order_id} (${o.customer_name})`).join(', ');
+          detailHtml = `<p class="text-[11px] text-amber-300 mt-1.5 truncate" title="${queuedList}">Queued: ${queuedList}</p>`;
+        } else {
+          statusBadge = `<span class="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full">AVAILABLE</span>`;
+          detailHtml = `<p class="text-[11px] text-emerald-400/90 mt-1.5">On Duty • Ready for delivery</p>`;
+        }
+
+        grid.innerHTML += `
+          <div class="bg-slate-900 border ${work.isAvailable ? 'border-emerald-500/30' : 'border-slate-800'} rounded-xl p-3">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-bold text-white text-xs truncate">#${idx + 1} ${r.full_name}</p>
+              ${statusBadge}
+            </div>
+            <p class="text-[11px] text-slate-400 font-mono mt-0.5">${r.phone || 'No phone'}</p>
+            ${detailHtml}
+          </div>
+        `;
+      });
+
+      document.getElementById('rider-avail-summary').innerText = `${availableCount} Available`;
+      document.getElementById('rider-busy-summary').innerText = `${deliveringCount} Delivering`;
+    }
+
+    function buildRiderOptionLabel(r, index) {
+      const work = getRiderWorkload(r.user_id);
+      if (!work.onDuty) return `#${index + 1} - ${r.full_name} [Off Duty]`;
+      if (work.outOrders.length > 0) return `#${index + 1} - ${r.full_name} [Delivering ${work.outOrders.length}]`;
+      if (work.queuedOrders.length > 0) return `#${index + 1} - ${r.full_name} [Assigned ${work.queuedOrders.length}]`;
+      return `#${index + 1} - ${r.full_name} [Available]`;
+    }
+
+    function renderAssignRidersTable() {
+      renderLiveRiderStatusCards();
+
+      const tbody = document.getElementById('assign-orders-table-body');
+      if (!tbody) return;
+      tbody.innerHTML = '';
+
+      const activeOrders = state.orders.filter(o => o.order_status !== 'delivered' && o.order_status !== 'cancelled');
+      const unassignedOrders = activeOrders.filter(o => !o.delivery_staff_id);
+      const assignedOrders = activeOrders.filter(o => Boolean(o.delivery_staff_id));
+
+      document.getElementById('unassigned-count-label').innerText = unassignedOrders.length;
+      document.getElementById('assigned-count-label').innerText = assignedOrders.length;
+
+      const sortedRiders = [...state.riders].sort((a, b) => a.user_id - b.user_id);
+
+      if (state.assignSubTab === 'unassigned') {
+        if (unassignedOrders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-500 text-xs">No unassigned orders right now. All orders have a rider!</td></tr>`;
+          return;
+        }
+
+        unassignedOrders.forEach(o => {
+          const options = `<option value="">-- Select Rider --</option>` + sortedRiders.map((r, i) =>
+            `<option value="${r.user_id}">${buildRiderOptionLabel(r, i)}</option>`
+          ).join('');
+
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-3.5 px-4 font-bold text-cyan-400">#${o.order_id}</td>
+              <td class="py-3.5 px-4">
+                <p class="font-bold text-white">${o.customer_name}</p>
+                <p class="text-xs text-slate-400">${o.address || 'No address'}</p>
+              </td>
+              <td class="py-3.5 px-4">
+                <p class="text-xs text-slate-200">${formatItemsSummary(o)}</p>
+                <p class="text-xs font-bold text-emerald-400 mt-0.5">PHP ${Number(o.total_amount).toFixed(2)}</p>
+              </td>
+              <td class="py-3.5 px-4">
+                <div class="flex items-center gap-2 max-w-sm">
+                  <select id="row-rider-select-${o.order_id}" class="flex-1 bg-slate-900 border border-slate-700 text-white text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-500">
+                    ${options}
+                  </select>
+                  <button type="button" onclick="assignOrderInline(${o.order_id})" class="bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
+                    Assign
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        });
+      } else {
+        if (assignedOrders.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="4" class="py-10 text-center text-slate-500 text-xs">No active assigned orders right now.</td></tr>`;
+          return;
+        }
+
+        assignedOrders.forEach(o => {
+          const isOut = o.order_status === 'out_for_delivery';
+          const options = sortedRiders.map((r, i) =>
+            `<option value="${r.user_id}" ${Number(r.user_id) === Number(o.delivery_staff_id) ? 'selected' : ''}>${buildRiderOptionLabel(r, i)}</option>`
+          ).join('');
+
+          tbody.innerHTML += `
+            <tr class="hover:bg-slate-800/40">
+              <td class="py-3.5 px-4">
+                <span class="font-bold text-cyan-400">#${o.order_id}</span>
+                <div class="mt-1">${getStatusBadge(o.order_status)}</div>
+              </td>
+              <td class="py-3.5 px-4">
+                <p class="font-bold text-white">${o.customer_name}</p>
+                <p class="text-xs text-slate-400">${o.address || 'No address'}</p>
+              </td>
+              <td class="py-3.5 px-4">
+                <p class="text-xs text-slate-200">${formatItemsSummary(o)}</p>
+                <p class="text-xs font-bold text-emerald-400 mt-0.5">PHP ${Number(o.total_amount).toFixed(2)}</p>
+              </td>
+              <td class="py-3.5 px-4">
+                ${isOut ? `
+                  <span class="inline-block bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs font-bold px-3 py-1.5 rounded-xl">
+                    ${o.deliverer_name} (Currently Delivering)
+                  </span>
+                ` : `
+                  <div class="flex items-center gap-2 max-w-sm">
+                    <select id="row-rider-select-${o.order_id}" class="flex-1 bg-slate-900 border border-slate-700 text-emerald-300 font-semibold text-xs px-3 py-2 rounded-xl outline-none focus:border-cyan-500">
+                      ${options}
+                    </select>
+                    <button type="button" onclick="assignOrderInline(${o.order_id})" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
+                      Update
+                    </button>
+                  </div>
+                `}
+              </td>
+            </tr>
+          `;
+        });
+      }
+    }
+
+    async function assignOrderInline(orderId) {
+      const selectEl = document.getElementById(`row-rider-select-${orderId}`);
+      const riderId = selectEl ? selectEl.value : '';
+      if (!riderId) {
+        showToast('Please select a Rider from the dropdown first.', true);
+        return;
+      }
+      await assignRiderToOrder(orderId, riderId);
+    }
+
+    function renderDeliveryBoard() {
+      const prepList = document.getElementById('delivery-list-preparing');
+      const outList = document.getElementById('delivery-list-out');
+      const compList = document.getElementById('delivery-list-completed');
+      const query = (document.getElementById('dispatch-search')?.value || '').toLowerCase();
+
+      prepList.innerHTML = ''; outList.innerHTML = ''; compList.innerHTML = '';
+
+      const matchesQuery = (o) => {
+        if (!query) return true;
+        return String(o.order_id).includes(query) ||
+          (o.customer_name && o.customer_name.toLowerCase().includes(query)) ||
+          (o.deliverer_name && o.deliverer_name.toLowerCase().includes(query));
+      };
+
+      const preps = state.orders.filter(o => (o.order_status === 'pending' || o.order_status === 'preparing') && matchesQuery(o));
+      const outs = state.orders.filter(o => o.order_status === 'out_for_delivery' && matchesQuery(o));
+      const comps = state.orders.filter(o => o.order_status === 'delivered' && matchesQuery(o));
+
+      document.getElementById('count-prep').innerText = preps.length;
+      document.getElementById('count-out').innerText = outs.length;
+      document.getElementById('count-delivered').innerText = comps.length;
+
+      preps.forEach(o => {
+        prepList.innerHTML += `
+          <div class="bg-slate-900 border border-slate-700/80 p-3 rounded-xl text-xs space-y-2">
+            <div class="flex justify-between font-bold text-white">
+              <span class="text-cyan-400">#${o.order_id} - ${o.customer_name}</span>
+              <span class="text-emerald-400">PHP ${Number(o.total_amount).toFixed(2)}</span>
+            </div>
+            <p class="text-slate-400">Deliverer: ${o.deliverer_name || 'Unassigned'}</p>
+            <button type="button" onclick="updateOrderStatus(${o.order_id}, 'out_for_delivery')" class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-semibold py-1.5 rounded-lg transition">
+              Dispatch Out for Delivery
+            </button>
+          </div>
+        `;
+      });
+
+      outs.forEach(o => {
+        outList.innerHTML += `
+          <div class="bg-slate-900 border border-slate-700/80 p-3 rounded-xl text-xs space-y-2">
+            <div class="flex justify-between font-bold text-white">
+              <span class="text-cyan-400">#${o.order_id} - ${o.customer_name}</span>
+              <span class="text-emerald-400">PHP ${Number(o.total_amount).toFixed(2)}</span>
+            </div>
+            <p class="text-slate-300 truncate">${o.address || ''}</p>
+            <p class="text-slate-400">Deliverer: ${o.deliverer_name || 'Station Rider'}</p>
+            <button type="button" onclick="updateOrderStatus(${o.order_id}, 'delivered')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-1.5 rounded-lg transition">
+              Mark Delivered
+            </button>
+          </div>
+        `;
+      });
+
+      comps.forEach(o => {
+        compList.innerHTML += `
+          <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl text-xs flex justify-between items-center">
+            <div>
+              <p class="font-bold text-white">#${o.order_id} - ${o.customer_name}</p>
+              <p class="text-slate-400 text-[11px]">Rider: ${o.deliverer_name || 'Station Rider'}</p>
+            </div>
+            <div class="text-right">
+              <p class="text-emerald-400 font-bold">PHP ${Number(o.total_amount).toFixed(2)}</p>
+              <span class="text-[10px] text-emerald-500 font-semibold">Delivered</span>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function renderRidersTable() {
+      const tbody = document.getElementById('riders-table-body');
+      tbody.innerHTML = '';
+      if (state.riders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-slate-500">No riders added yet. Click "+ Add New Rider" above.</td></tr>`;
+        return;
+      }
+
+      const sortedRiders = [...state.riders].sort((a, b) => a.user_id - b.user_id);
+
+      sortedRiders.forEach((r, index) => {
+        const displayId = index + 1;
+        const work = getRiderWorkload(r.user_id);
+        let statusHtml = `<span class="bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">Available</span>`;
+        if (!work.onDuty) {
+          statusHtml = `<span class="bg-slate-800 text-slate-400 border border-slate-700 text-xs px-2.5 py-0.5 rounded-full font-semibold">Off Duty</span>`;
+        } else if (work.outOrders.length > 0) {
+          statusHtml = `<span class="bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">Delivering (${work.outOrders.length})</span>`;
+        } else if (work.queuedOrders.length > 0) {
+          statusHtml = `<span class="bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs px-2.5 py-0.5 rounded-full font-semibold">Assigned (${work.queuedOrders.length})</span>`;
+        }
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-3.5 px-4 font-bold text-cyan-400">#${displayId}</td>
+            <td class="py-3.5 px-4 font-bold text-white">${r.full_name}</td>
+            <td class="py-3.5 px-4 text-slate-300">${r.email}</td>
+            <td class="py-3.5 px-4 text-slate-300">${r.phone || 'N/A'}</td>
+            <td class="py-3.5 px-4">${statusHtml}</td>
+            <td class="py-3.5 px-4 text-center">
+              <button type="button" onclick="deleteRiderAccount(${r.user_id}, '${r.full_name.replace(/'/g, "\\'")}')" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs font-semibold px-3 py-1.5 rounded-lg transition">
+                Delete
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    async function deleteRiderAccount(riderUserId, riderName) {
+      if (!confirm(`Are you sure you want to remove rider "${riderName}"?\n\nTheir login access will be deleted, but past delivery records will remain safe.`)) {
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/auth/riders/${riderUserId}`, {
+          method: 'DELETE'
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to delete rider.', true);
+          return;
+        }
+        showToast(`Rider "${riderName}" removed successfully!`);
+        syncWithBackend();
+      } catch (err) {
+        showToast('Server error while deleting rider.', true);
+      }
+    }
+
+    async function deleteCustomerAccount(customerId, customerName) {
+      if (!confirm(`Are you sure you want to delete customer "${customerName}"?\n\nThis will permanently remove their customer account and order records.`)) {
+        return;
+      }
+      try {
+        const res = await fetch(`${API_BASE}/customers/${customerId}`, {
+          method: 'DELETE'
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to delete customer.', true);
+          return;
+        }
+        showToast(`Customer "${customerName}" deleted successfully!`);
+        syncWithBackend();
+      } catch (err) {
+        showToast('Server error while deleting customer.', true);
+      }
+    }
+
+    function renderCustomersTable() {
+      const tbody = document.getElementById('customers-table-body');
+      const query = (document.getElementById('customer-search')?.value || '').toLowerCase();
+      const activityFilter = document.getElementById('customer-activity-filter')?.value || 'all';
+      tbody.innerHTML = '';
+
+      const enrichedCustomers = state.customers.map(c => {
+        const custOrders = state.orders.filter(o => Number(o.customer_id) === Number(c.customer_id));
+        const totalSpent = custOrders
+          .filter(o => o.order_status !== 'cancelled')
+          .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+        return {
+          ...c,
+          orderCount: custOrders.length,
+          totalSpent
+        };
+      });
+
+      const activeBuyers = enrichedCustomers.filter(c => c.orderCount > 0);
+      const topSpend = enrichedCustomers.reduce((max, c) => (c.totalSpent > max ? c.totalSpent : max), 0);
+
+      if (document.getElementById('cust-stat-total')) {
+        document.getElementById('cust-stat-total').innerText = enrichedCustomers.length;
+        document.getElementById('cust-stat-active').innerText = activeBuyers.length;
+        document.getElementById('cust-stat-top').innerText = `PHP ${topSpend.toFixed(2)}`;
+      }
+
+      const filtered = enrichedCustomers.filter(c => {
+        const matchQuery =
+          (c.full_name && c.full_name.toLowerCase().includes(query)) ||
+          (c.phone && c.phone.includes(query)) ||
+          (c.address && c.address.toLowerCase().includes(query));
+
+        if (!matchQuery) return false;
+        if (activityFilter === 'active') return c.orderCount > 0;
+        if (activityFilter === 'new') return c.orderCount === 0;
+        return true;
+      });
+
+      if (document.getElementById('customer-showing-count')) {
+        document.getElementById('customer-showing-count').innerText = `Showing ${filtered.length} of ${enrichedCustomers.length}`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-500 text-xs">No matching customers found.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach((c, idx) => {
+        const mapUrl = c.map_link || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.address || '')}`;
+        const initials = (c.full_name || 'C').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-bold text-xs flex items-center justify-center flex-shrink-0">
+                  ${initials}
+                </div>
+                <div>
+                  <p class="font-bold text-white leading-tight">${c.full_name}</p>
+                  <p class="text-[11px] text-slate-400 font-mono mt-0.5">ID #${String(c.customer_id || idx + 1).padStart(3, '0')}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <p class="text-cyan-300 font-mono font-semibold">${c.phone || 'N/A'}</p>
+              <p class="text-slate-400 truncate max-w-[180px]">${c.email || 'Walk-in / No email'}</p>
+            </td>
+            <td class="py-3 px-4 text-xs text-slate-300">
+              <p class="font-medium text-slate-200">${c.address || 'No address'}</p>
+              <div class="flex items-center gap-2 mt-0.5">
+                ${c.landmarks ? `<span class="text-[11px] text-slate-400">Landmark: ${c.landmarks}</span>` : ''}
+                <a href="${mapUrl}" target="_blank" class="text-cyan-400 hover:underline font-semibold">
+                  Open Map Pin
+                </a>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              ${c.orderCount > 0 ? `
+                <span class="inline-block bg-emerald-500/10 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">
+                  ${c.orderCount} ${c.orderCount === 1 ? 'Order' : 'Orders'}
+                </span>
+                <p class="text-xs font-extrabold text-emerald-400 mt-1">PHP ${c.totalSpent.toFixed(2)}</p>
+              ` : `
+                <span class="inline-block bg-slate-900 text-slate-400 border border-slate-700 text-[11px] font-semibold px-2.5 py-0.5 rounded-full">
+                  New Customer
+                </span>
+              `}
+            </td>
+            <td class="py-3 px-4 text-center">
+              <div class="flex items-center justify-center gap-1.5">
+                <button type="button" onclick="openNewOrderForCustomer(${c.customer_id})" class="bg-blue-600/20 hover:bg-blue-600/40 text-blue-300 border border-blue-500/30 text-xs px-3 py-1.5 rounded-xl font-semibold transition">
+                  + Order Refill
+                </button>
+                <button type="button" onclick="deleteCustomerAccount(${c.customer_id}, '${(c.full_name || 'Customer').replace(/'/g, "\\'")}')" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-xs px-3 py-1.5 rounded-xl font-semibold transition">
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function adjustCustomerQty(inputId, delta) {
+      const el = document.getElementById(inputId);
+      if (!el) return;
+      const current = parseInt(el.value) || 0;
+      el.value = Math.max(0, current + delta);
+      calcCustomerTotal();
+    }
+
+    function applyRefillPreset(gallons) {
+      document.getElementById('cust-qty-refill').value = gallons;
+      document.getElementById('cust-qty-new').value = 0;
+      calcCustomerTotal();
+    }
+
+    function selectCustomerOrderType(type) {
+      document.getElementById('cust-order-type').value = type;
+      const btnDel = document.getElementById('btn-type-delivery');
+      const btnPick = document.getElementById('btn-type-pickup');
+      const addrWrap = document.getElementById('cust-address-wrapper');
+      const addrInput = document.getElementById('cust-order-address');
+
+      if (type === 'delivery') {
+        btnDel.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-cyan-500 bg-cyan-500/15 text-cyan-300 transition';
+        btnPick.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-400 hover:text-white transition';
+        addrWrap.classList.remove('hidden');
+        addrInput.required = true;
+      } else {
+        btnPick.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-cyan-500 bg-cyan-500/15 text-cyan-300 transition';
+        btnDel.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-400 hover:text-white transition';
+        addrWrap.classList.add('hidden');
+        addrInput.required = false;
+      }
+    }
+
+    function selectCustomerPayment(method) {
+      document.getElementById('cust-order-payment').value = method;
+      const cardCash = document.getElementById('pay-card-cash');
+      const cardGcash = document.getElementById('pay-card-gcash');
+      const gcashBox = document.getElementById('gcash-info-box');
+
+      if (method === 'cash') {
+        cardCash.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-amber-500/60 bg-amber-500/10 text-amber-300 transition';
+        cardGcash.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition';
+        gcashBox.classList.add('hidden');
+      } else {
+        cardGcash.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-blue-500/60 bg-blue-500/15 text-blue-300 transition';
+        cardCash.className = 'py-1.5 px-2 rounded-lg text-[11px] font-bold border border-slate-700 bg-slate-900 text-slate-300 hover:text-white transition';
+        gcashBox.classList.remove('hidden');
+      }
+    }
+
+    function calcCustomerTotal() {
+      const r = parseInt(document.getElementById('cust-qty-refill')?.value) || 0;
+      const n = parseInt(document.getElementById('cust-qty-new')?.value) || 0;
+      const total = (r * 35) + (n * 250);
+
+      const parts = [];
+      if (r > 0) parts.push(`${r}x Refill`);
+      if (n > 0) parts.push(`${n}x New`);
+      const breakdownText = parts.length > 0 ? `${parts.join(' + ')} • Free Delivery` : 'Select items above';
+
+      if (document.getElementById('summary-compact-breakdown')) {
+        document.getElementById('summary-compact-breakdown').innerText = breakdownText;
+      }
+      if (document.getElementById('cust-order-total')) {
+        document.getElementById('cust-order-total').innerText = `PHP ${total.toFixed(2)}`;
+      }
+      return total;
+    }
+
+    function filterCustomerOrders(filter) {
+      state.myOrdersFilter = filter;
+      document.querySelectorAll('.my-ord-filter').forEach(btn => {
+        btn.classList.remove('bg-cyan-600', 'text-white');
+        btn.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      const activeBtn = document.getElementById(`my-filter-${filter}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-900', 'text-slate-300');
+        activeBtn.classList.add('bg-cyan-600', 'text-white');
+      }
+      renderCustomerMyOrders();
+    }
+
+    async function cancelCustomerPendingOrder(orderId) {
+      if (!confirm(`Cancel Order #${orderId}?`)) return;
+      try {
+        await fetch(`${API_BASE}/delivery/update-status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            order_id: orderId,
+            status: 'cancelled',
+            updated_by: currentUser.user_id
+          })
+        });
+        showToast(`Order #${orderId} has been cancelled.`);
+        syncWithBackend();
+      } catch (err) {
+        showToast('Could not cancel order.', true);
+      }
+    }
+
+    function quickReorderCustomer(orderId) {
+      const order = state.orders.find(o => Number(o.order_id) === Number(orderId));
+      if (!order) return;
+
+      const summary = order.items_summary || '';
+      const refillMatch = summary.match(/(\d+)x\s*Refill/i);
+      const newMatch = summary.match(/(\d+)x\s*New/i);
+
+      if (refillMatch || newMatch) {
+        document.getElementById('cust-qty-refill').value = refillMatch ? parseInt(refillMatch[1]) : 0;
+        document.getElementById('cust-qty-new').value = newMatch ? parseInt(newMatch[1]) : 0;
+      } else {
+        const amt = Number(order.total_amount || 0);
+        document.getElementById('cust-qty-refill').value = amt >= 35 ? Math.round(amt / 35) : 1;
+        document.getElementById('cust-qty-new').value = 0;
+      }
+
+      if (order.payment_method) {
+        selectCustomerPayment(order.payment_method.toLowerCase());
+      }
+      calcCustomerTotal();
+      showToast(`Loaded items from Order #${order.order_id} into your order form!`);
+    }
+
+    function renderCustomerMyOrders() {
+      const tbody = document.getElementById('customer-my-orders-body');
+      if (!tbody || !currentUser) return;
+      tbody.innerHTML = '';
+
+      const myOrders = state.orders.filter(o => Number(o.customer_id) === Number(currentUser.customer_id));
+      const activeOrders = myOrders.filter(o => o.order_status !== 'delivered' && o.order_status !== 'cancelled');
+      const completedOrders = myOrders.filter(o => o.order_status === 'delivered');
+      const totalSpent = myOrders
+        .filter(o => o.order_status !== 'cancelled')
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+      if (document.getElementById('my-stat-active')) {
+        document.getElementById('my-stat-active').innerText = activeOrders.length;
+        document.getElementById('my-stat-completed').innerText = completedOrders.length;
+        document.getElementById('my-stat-spent').innerText = `PHP ${totalSpent.toFixed(2)}`;
+      }
+
+      const tracker = document.getElementById('customer-live-tracker');
+      if (tracker) {
+        if (activeOrders.length > 0) {
+          const latest = activeOrders[0];
+          tracker.classList.remove('hidden');
+          document.getElementById('tracker-order-title').innerText = `Order #${String(latest.order_id).padStart(3, '0')} • ${formatItemsSummary(latest)}`;
+          document.getElementById('tracker-rider-pill').innerText = `Rider: ${latest.deliverer_name || 'Assigning Rider...'}`;
+
+          const st = latest.order_status || 'pending';
+          const activeStepClass = 'p-1.5 rounded-xl border border-cyan-500 bg-cyan-500/20 text-cyan-300';
+          const doneStepClass = 'p-1.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-300';
+          const idleStepClass = 'p-1.5 rounded-xl border border-slate-700 bg-slate-900 text-slate-500';
+
+          document.getElementById('step-pending').className = st === 'pending' ? activeStepClass : doneStepClass;
+          document.getElementById('step-preparing').className = st === 'preparing' ? activeStepClass : (st === 'out_for_delivery' ? doneStepClass : idleStepClass);
+          document.getElementById('step-out').className = st === 'out_for_delivery' ? activeStepClass : idleStepClass;
+          document.getElementById('step-delivered').className = idleStepClass;
+        } else {
+          tracker.classList.add('hidden');
+        }
+      }
+
+      const displayed = myOrders.filter(o => {
+        if (state.myOrdersFilter === 'active') return o.order_status !== 'delivered' && o.order_status !== 'cancelled';
+        if (state.myOrdersFilter === 'delivered') return o.order_status === 'delivered';
+        return true;
+      });
+
+      if (displayed.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-slate-500 text-xs">No orders found in this view. Use the form on the left to order water online.</td></tr>`;
+        return;
+      }
+
+      displayed.forEach(o => {
+        const isGCash = (o.payment_method || 'cash').toLowerCase() === 'gcash';
+        const isPending = o.order_status === 'pending';
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="py-3 px-4">
+              <span class="font-bold text-cyan-400">#${String(o.order_id).padStart(3, '0')}</span>
+              <span class="block mt-1 text-[10px] font-bold px-2 py-0.5 rounded border w-fit ${isGCash ? 'bg-blue-500/10 text-blue-300 border-blue-500/30' : 'bg-amber-500/10 text-amber-300 border-amber-500/30'}">
+                ${isGCash ? 'GCASH' : 'COD'}
+              </span>
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <p class="font-bold text-white">${formatItemsSummary(o)}</p>
+              <p class="text-slate-400 truncate max-w-[200px] mt-0.5">${o.address || currentUser.address || 'Station Pick-up'}</p>
+            </td>
+            <td class="py-3 px-4 text-xs font-semibold ${o.deliverer_name ? 'text-cyan-300' : 'text-slate-400'}">
+              ${o.deliverer_name || 'Assigning Rider...'}
+            </td>
+            <td class="py-3 px-4">
+              <p class="font-extrabold text-emerald-400 text-sm">PHP ${Number(o.total_amount).toFixed(2)}</p>
+              <div class="mt-1">${getStatusBadge(o.order_status)}</div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                <button type="button" onclick="openOrderDetailsModal(${o.order_id})" class="bg-slate-900 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition">
+                  Receipt
+                </button>
+                <button type="button" onclick="quickReorderCustomer(${o.order_id})" class="bg-cyan-600/20 hover:bg-cyan-600/40 text-cyan-300 border border-cyan-500/30 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition">
+                  Reorder
+                </button>
+                ${isPending ? `
+                  <button type="button" onclick="cancelCustomerPendingOrder(${o.order_id})" class="bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[11px] font-semibold px-2.5 py-1 rounded-lg transition">
+                    Cancel
+                  </button>
+                ` : ''}
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function openRiderCompleteModal(orderId) {
+      const order = state.orders.find(o => Number(o.order_id) === Number(orderId));
+      if (!order) return;
+
+      const expectedEmpties = estimateExpectedEmptyGallons(order);
+      const isGCash = (order.payment_method || 'cash').toLowerCase() === 'gcash';
+
+      document.getElementById('complete-order-id').value = order.order_id;
+      document.getElementById('complete-modal-title').innerText = `Complete Order #${order.order_id}`;
+      document.getElementById('complete-customer-info').innerText = `${order.customer_name} • ${order.address || ''}`;
+      document.getElementById('complete-items-info').innerText = `Items: ${formatItemsSummary(order)}`;
+      document.getElementById('complete-payment-info').innerText = isGCash
+        ? `Paid via GCash • PHP ${Number(order.total_amount).toFixed(2)}`
+        : `Collect Cash (COD): PHP ${Number(order.total_amount).toFixed(2)}`;
+      document.getElementById('complete-empty-gallons').value = expectedEmpties;
+      document.getElementById('complete-remark-preset').selectedIndex = isGCash ? 3 : 0;
+      document.getElementById('complete-remark-note').value = '';
+
+      document.getElementById('modal-rider-complete').classList.remove('hidden');
+    }
+
+    function closeRiderCompleteModal() {
+      document.getElementById('modal-rider-complete').classList.add('hidden');
+    }
+
+    function adjustEmptyGallonCount(delta) {
+      const input = document.getElementById('complete-empty-gallons');
+      const val = parseInt(input.value, 10) || 0;
+      input.value = Math.max(0, val + delta);
+    }
+
+    function applyCompleteRemarkPreset() {
+      document.getElementById('complete-remark-note').value = '';
+    }
+
+    async function submitRiderCompleteDelivery(e) {
+      e.preventDefault();
+      const orderId = Number(document.getElementById('complete-order-id').value);
+      const emptyGallons = parseInt(document.getElementById('complete-empty-gallons').value, 10) || 0;
+      const preset = document.getElementById('complete-remark-preset').value;
+      const customNote = document.getElementById('complete-remark-note').value.trim();
+      const finalRemark = customNote ? `${preset} (${customNote})` : preset;
+
+      saveDeliveryLog(orderId, {
+        empty_gallons: emptyGallons,
+        remark: finalRemark,
+        issue: null
+      });
+
+      closeRiderCompleteModal();
+      await riderAcceptAndDeliver(orderId, 'delivered');
+    }
+
+    function openRiderIssueModal(orderId) {
+      const order = state.orders.find(o => Number(o.order_id) === Number(orderId));
+      if (!order) return;
+      document.getElementById('issue-order-id').value = order.order_id;
+      document.getElementById('issue-modal-title').innerText = `Delivery Issue • Order #${order.order_id}`;
+      document.getElementById('issue-details-input').value = '';
+      document.getElementById('modal-rider-issue').classList.remove('hidden');
+    }
+
+    function closeRiderIssueModal() {
+      document.getElementById('modal-rider-issue').classList.add('hidden');
+    }
+
+    async function submitRiderDeliveryIssue(e) {
+      e.preventDefault();
+      const orderId = Number(document.getElementById('issue-order-id').value);
+      const reason = document.getElementById('issue-reason-select').value;
+      const details = document.getElementById('issue-details-input').value.trim();
+      const fullIssue = details ? `${reason} — ${details}` : reason;
+
+      saveDeliveryLog(orderId, {
+        issue: fullIssue
+      });
+
+      closeRiderIssueModal();
+      await fetch(`${API_BASE}/delivery/update-status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: orderId,
+          status: 'preparing',
+          delivery_staff_id: currentUser.user_id,
+          updated_by: currentUser.user_id
+        })
+      });
+      showToast(`Issue logged for Order #${orderId}: ${reason}`, true);
+      syncWithBackend();
+    }
+
+    function sendRiderArrivalAlert(orderId) {
+      const order = state.orders.find(o => Number(o.order_id) === Number(orderId));
+      if (!order) return;
+      saveDeliveryLog(orderId, { arrived_alert_sent: true });
+      showToast(`"I'm Outside" arrival alert sent to ${order.customer_name} (${order.phone || 'customer'})!`);
+      renderRiderOrders();
+    }
+
+    async function handleRiderCashRemittance() {
+      if (!currentUser) return;
+      const accountedIds = getAccountedCodOrderIds(currentUser.user_id);
+
+      const unremittedCodOrders = state.orders.filter(o =>
+        o.order_status === 'delivered' &&
+        Number(o.delivery_staff_id) === Number(currentUser.user_id) &&
+        (o.payment_method || 'cash').toLowerCase() === 'cash' &&
+        !accountedIds.has(Number(o.order_id))
+      );
+
+      if (unremittedCodOrders.length === 0) {
+        showToast('No unremitted COD cash on hand right now.', true);
+        return;
+      }
+
+      const cashTotal = unremittedCodOrders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+      if (!confirm(`Submit cash remittance of PHP ${cashTotal.toFixed(2)} (${unremittedCodOrders.length} COD orders) to Admin?`)) {
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/remittances`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            rider_id: currentUser.user_id,
+            rider_name: currentUser.full_name,
+            amount: cashTotal,
+            order_count: unremittedCodOrders.length,
+            order_ids: unremittedCodOrders.map(o => o.order_id)
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showToast(data.error || 'Failed to submit remittance.', true);
+          return;
+        }
+
+        showToast(`Remittance of PHP ${cashTotal.toFixed(2)} sent to Admin! Waiting for confirmation.`);
+        syncWithBackend();
+      } catch (err) {
+        showToast('Server error while submitting remittance.', true);
+      }
+    }
+
+    function renderRiderOrders() {
+      const grid = document.getElementById('rider-orders-grid');
+      const historyTbody = document.getElementById('rider-history-table-body');
+      if (!grid || !currentUser) return;
+
+      grid.innerHTML = '';
+      if (historyTbody) historyTbody.innerHTML = '';
+
+      const logsMap = getDeliveryLogsMap();
+      const myRemittances = state.remittances.filter(r => Number(r.rider_id) === Number(currentUser.user_id));
+
+      const receivedOrderIds = new Set();
+      const pendingOrderIds = new Set();
+
+      myRemittances.forEach(rem => {
+        try {
+          const ids = JSON.parse(rem.order_ids_json || '[]');
+          if (Array.isArray(ids)) {
+            ids.forEach(id => {
+              if (rem.status === 'received') receivedOrderIds.add(Number(id));
+              else pendingOrderIds.add(Number(id));
+            });
+          }
+        } catch (e) {}
+      });
+
+      const banner = document.getElementById('rider-remittance-notify-banner');
+      const bannerText = document.getElementById('rider-remittance-notify-text');
+      const bannerPill = document.getElementById('rider-remittance-status-pill');
+
+      if (banner && myRemittances.length > 0) {
+        const latestRem = myRemittances[0];
+        banner.classList.remove('hidden');
+        if (latestRem.status === 'received') {
+          banner.className = 'bg-emerald-500/10 border border-emerald-500/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3';
+          bannerText.className = 'text-xs font-bold text-emerald-300';
+          bannerText.innerText = `NOTIFY: Admin received your cash remittance of PHP ${Number(latestRem.amount || 0).toFixed(2)} (${latestRem.confirmed_by || 'Admin'})!`;
+          bannerPill.innerText = 'Received by Admin';
+        } else {
+          banner.className = 'bg-amber-500/10 border border-amber-500/40 rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3';
+          bannerText.className = 'text-xs font-bold text-amber-200';
+          bannerText.innerText = `Remittance of PHP ${Number(latestRem.amount || 0).toFixed(2)} submitted — waiting for Admin confirmation.`;
+          bannerPill.innerText = 'Pending Admin Confirm';
+        }
+      } else if (banner) {
+        banner.classList.add('hidden');
+      }
+
+      const myAssignedPending = state.orders.filter(o =>
+        o.order_status !== 'delivered' &&
+        o.order_status !== 'cancelled' &&
+        Number(o.delivery_staff_id) === Number(currentUser.user_id)
+      );
+
+      const myCompleted = state.orders.filter(o =>
+        o.order_status === 'delivered' &&
+        Number(o.delivery_staff_id) === Number(currentUser.user_id)
+      );
+
+      const codOrders = myCompleted.filter(o => (o.payment_method || 'cash').toLowerCase() === 'cash');
+      const codCollected = codOrders.reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+      const codCashOnHand = codOrders
+        .filter(o => !receivedOrderIds.has(Number(o.order_id)) && !pendingOrderIds.has(Number(o.order_id)))
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+      const codPendingConfirm = codOrders
+        .filter(o => pendingOrderIds.has(Number(o.order_id)))
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+      const codRemittedReceived = codOrders
+        .filter(o => receivedOrderIds.has(Number(o.order_id)))
+        .reduce((sum, o) => sum + Number(o.total_amount || 0), 0);
+
+      const totalEmptyReturned = myCompleted.reduce((sum, o) => {
+        const log = logsMap[o.order_id];
+        return sum + (log && typeof log.empty_gallons === 'number' ? log.empty_gallons : estimateExpectedEmptyGallons(o));
+      }, 0);
+
+      if (document.getElementById('rider-stat-pending')) document.getElementById('rider-stat-pending').innerText = myAssignedPending.length;
+      if (document.getElementById('rider-stat-completed')) document.getElementById('rider-stat-completed').innerText = myCompleted.length;
+      if (document.getElementById('rider-stat-empties')) document.getElementById('rider-stat-empties').innerText = `${totalEmptyReturned} empty gallons returned`;
+      if (document.getElementById('rider-stat-cod-hand')) document.getElementById('rider-stat-cod-hand').innerText = `PHP ${codCashOnHand.toFixed(2)}`;
+      if (document.getElementById('rider-cod-badge')) {
+        document.getElementById('rider-cod-badge').innerText = codPendingConfirm > 0
+          ? `Pending Confirm: PHP ${codPendingConfirm.toFixed(2)}`
+          : 'Unremitted';
+      }
+      if (document.getElementById('rider-stat-cod')) document.getElementById('rider-stat-cod').innerText = `PHP ${codCollected.toFixed(2)}`;
+      if (document.getElementById('badge-rider-queue')) document.getElementById('badge-rider-queue').innerText = myAssignedPending.length;
+      if (document.getElementById('rider-history-count')) document.getElementById('rider-history-count').innerText = `${myCompleted.length} Delivered`;
+      if (document.getElementById('rider-history-remitted')) document.getElementById('rider-history-remitted').innerText = `Received by Admin: PHP ${codRemittedReceived.toFixed(2)}`;
+
+      if (myAssignedPending.length === 0) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-slate-500 text-sm">No pending deliveries assigned to you right now.</div>`;
+      } else {
+        myAssignedPending.forEach(o => {
+          const destinationQuery = encodeURIComponent(`${o.address || ''} ${o.landmarks || ''}`.trim());
+          const mapUrl = o.map_link || `https://www.google.com/maps/search/?api=1&query=${destinationQuery}`;
+          const isGCash = (o.payment_method || 'cash').toLowerCase() === 'gcash';
+          const itemsDesc = formatItemsSummary(o);
+          const expectedEmpties = estimateExpectedEmptyGallons(o);
+          const orderLog = logsMap[o.order_id] || {};
+          const cleanPhone = (o.phone || '').replace(/[^0-9+]/g, '');
+
+          grid.innerHTML += `
+            <div class="bg-slate-900 border ${orderLog.issue ? 'border-rose-500/40' : 'border-slate-700/80'} rounded-2xl p-4 flex flex-col justify-between space-y-3.5">
+              <div class="space-y-2.5">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-extrabold text-cyan-400">ORDER #${o.order_id}</span>
+                  ${getStatusBadge(o.order_status)}
+                </div>
+
+                ${orderLog.issue ? `
+                  <div class="bg-rose-500/10 border border-rose-500/30 rounded-xl px-3 py-1.5 text-[11px] text-rose-300 font-semibold">
+                    Previous Attempt: ${orderLog.issue}
+                  </div>
+                ` : ''}
+
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <p class="text-[10px] uppercase text-slate-400 font-semibold">Delivered To:</p>
+                    <p class="text-base font-bold text-white leading-tight">${o.customer_name}</p>
+                    <p class="text-xs text-cyan-300 font-mono mt-0.5">${o.phone || 'No phone'}</p>
+                  </div>
+                  ${cleanPhone ? `
+                    <a href="tel:${cleanPhone}" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-3 py-1.5 rounded-xl transition whitespace-nowrap">
+                      Call Customer
+                    </a>
+                  ` : ''}
+                </div>
+
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-1.5">
+                  <p class="text-slate-200 font-medium">${o.address || 'No address provided'}</p>
+                  ${o.landmarks ? `<p class="text-slate-400">Landmark: ${o.landmarks}</p>` : ''}
+                  <div class="pt-1 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-1">
+                    <p class="text-cyan-300 font-semibold">Items: ${itemsDesc}</p>
+                    ${expectedEmpties > 0 ? `<span class="text-[10px] font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 px-2 py-0.5 rounded-full">Swap: ${expectedEmpties} empty</span>` : ''}
+                  </div>
+                  <div class="flex justify-between items-center pt-1">
+                    <span class="${isGCash ? 'bg-blue-500/10 text-blue-400 border-blue-500/30' : 'bg-amber-500/10 text-amber-400 border-amber-500/30'} border text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">
+                      ${isGCash ? 'PAID VIA GCASH' : 'COLLECT CASH (COD)'}
+                    </span>
+                    <span class="text-emerald-400 font-extrabold text-sm">PHP ${Number(o.total_amount).toFixed(2)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-slate-800">
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="${mapUrl}" target="_blank" class="bg-slate-800 hover:bg-slate-700 text-cyan-400 border border-cyan-500/30 text-[11px] font-bold py-2 px-2 rounded-xl text-center transition">
+                    Open Map Pin
+                  </a>
+                  <button type="button" onclick="sendRiderArrivalAlert(${o.order_id})" class="bg-slate-800 hover:bg-slate-700 ${orderLog.arrived_alert_sent ? 'text-emerald-300 border-emerald-500/30' : 'text-amber-300 border-amber-500/30'} border text-[11px] font-bold py-2 px-2 rounded-xl transition">
+                    ${orderLog.arrived_alert_sent ? 'Arrival Alert Sent' : 'Notify: I\'m Outside'}
+                  </button>
+                </div>
+
+                ${o.order_status !== 'out_for_delivery' ? `
+                  <button type="button" onclick="riderAcceptAndDeliver(${o.order_id}, 'out_for_delivery')" class="w-full bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                    Start Delivery (Out for Delivery)
+                  </button>
+                ` : `
+                  <div class="grid grid-cols-12 gap-2">
+                    <button type="button" onclick="openRiderCompleteModal(${o.order_id})" class="col-span-8 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition">
+                      Mark as Delivered
+                    </button>
+                    <button type="button" onclick="openRiderIssueModal(${o.order_id})" class="col-span-4 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-bold py-2.5 rounded-xl transition">
+                      Issue
+                    </button>
+                  </div>
+                `}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      if (historyTbody) {
+        if (myCompleted.length === 0) {
+          historyTbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-500 text-xs">No completed deliveries in your history yet.</td></tr>`;
+        } else {
+          myCompleted.forEach(o => {
+            const isGCash = (o.payment_method || 'cash').toLowerCase() === 'gcash';
+            const payMethod = isGCash ? 'GCASH' : 'COD';
+            const log = logsMap[o.order_id] || {};
+            const emptiesCount = typeof log.empty_gallons === 'number' ? log.empty_gallons : estimateExpectedEmptyGallons(o);
+
+            let remitStatusLabel = 'Cash on Hand';
+            let remitStatusClass = 'text-amber-300';
+            if (isGCash || receivedOrderIds.has(Number(o.order_id))) {
+              remitStatusLabel = 'Received by Admin';
+              remitStatusClass = 'text-emerald-400';
+            } else if (pendingOrderIds.has(Number(o.order_id))) {
+              remitStatusLabel = 'Pending Admin Confirm';
+              remitStatusClass = 'text-cyan-300';
+            }
+
+            historyTbody.innerHTML += `
+              <tr class="hover:bg-slate-800/40">
+                <td class="py-3.5 px-4 font-bold text-cyan-400">#${o.order_id}</td>
+                <td class="py-3.5 px-4">
+                  <p class="font-bold text-white">${o.customer_name}</p>
+                  <p class="text-xs text-slate-400">${o.address || 'No address'}</p>
+                </td>
+                <td class="py-3.5 px-4 text-xs">
+                  <p class="text-slate-200 font-medium">${formatItemsSummary(o)}</p>
+                  <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
+                    ${emptiesCount} Empty Returned
+                  </span>
+                </td>
+                <td class="py-3.5 px-4 text-xs text-slate-300 max-w-[200px]">
+                  ${log.remark || 'Handed directly to customer'}
+                </td>
+                <td class="py-3.5 px-4 text-xs">
+                  <span class="font-bold ${isGCash ? 'text-blue-400' : 'text-amber-400'}">${payMethod}</span>
+                  <span class="block text-[10px] ${remitStatusClass} font-semibold mt-0.5">${remitStatusLabel}</span>
+                </td>
+                <td class="py-3.5 px-4 text-right font-bold text-emerald-400">PHP ${Number(o.total_amount).toFixed(2)}</td>
+                <td class="py-3.5 px-4 text-center">${getStatusBadge('delivered')}</td>
+              </tr>
+            `;
+          });
+        }
+      }
+    }
+
+    function renderNotifications() {
+      const fullList = document.getElementById('full-notifications-list');
+      const previewList = document.getElementById('dashboard-sms-preview');
+      if (fullList) fullList.innerHTML = '';
+      if (previewList) previewList.innerHTML = '';
+
+      if (state.notifications.length === 0) {
+        if (fullList) fullList.innerHTML = `<p class="text-center text-slate-500 py-6 text-sm">No notifications yet.</p>`;
+        if (previewList) previewList.innerHTML = `<p class="text-center text-slate-500 py-4 text-xs">No recent alerts.</p>`;
+        return;
+      }
+
+      if (previewList) {
+        state.notifications.slice(0, 5).forEach(n => {
+          const isSms = (n.type || '').toLowerCase() === 'sms';
+          const badgeClass = isSms
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+          const badgeLabel = isSms ? 'SMS & EMAIL' : 'ORDER ALERT';
+          const recipient = n.customer_name ? `To: ${n.customer_name}` : `Order #${n.order_id || ''}`;
+          const timeStr = n.created_at ? new Date(n.created_at).toLocaleString() : 'Just now';
+
+          previewList.innerHTML += `
+            <div class="p-3 bg-slate-900/90 border border-slate-800 rounded-xl space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded border ${badgeClass}">${badgeLabel}</span>
+                <span class="text-[10px] text-slate-400 truncate">${recipient}</span>
+              </div>
+              <p class="text-slate-200 text-xs leading-snug">${n.message}</p>
+              <span class="text-[10px] text-slate-500 block">${timeStr}</span>
+            </div>
+          `;
+        });
+      }
+
+      if (fullList) {
+        state.notifications.forEach(n => {
+          const isSms = (n.type || '').toLowerCase() === 'sms';
+          const badgeClass = isSms
+            ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+            : 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+          const badgeLabel = isSms ? 'SMS & EMAIL SENT' : 'EMAIL & IN-APP';
+          const recipient = n.customer_name
+            ? `${n.customer_name} ${n.customer_email ? `(${n.customer_email})` : ''}`
+            : `Station / Rider Alert`;
+          const timeStr = n.created_at ? new Date(n.created_at).toLocaleString() : 'Just now';
+
+          fullList.innerHTML += `
+            <div class="p-4 bg-slate-900 border border-slate-800 rounded-xl space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${badgeClass}">${badgeLabel}</span>
+                  ${n.order_id ? `<span class="text-xs font-bold text-cyan-400">Order #${n.order_id}</span>` : ''}
+                </div>
+                <span class="text-[11px] text-slate-400">${timeStr}</span>
+              </div>
+              <p class="text-xs font-semibold text-slate-300">${recipient}</p>
+              <p class="text-slate-200 text-xs leading-relaxed">${n.message}</p>
+            </div>
+          `;
+        });
+      }
+    }
+
+    function getStatusBadge(status) {
+      const styles = {
+        pending: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+        preparing: 'bg-blue-500/10 text-blue-400 border-blue-500/30',
+        out_for_delivery: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
+        delivered: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+        cancelled: 'bg-rose-500/10 text-rose-400 border-rose-500/30'
+      };
+      const label = status ? status.replace(/_/g, ' ').toUpperCase() : 'PENDING';
+      return `<span class="inline-block text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${styles[status] || styles.pending}">${label}</span>`;
+    }
+
+    function filterOrdersByStatus(status) {
+      state.currentFilter = status;
+      document.querySelectorAll('.order-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-cyan-600', 'text-white');
+        btn.classList.add('bg-slate-900', 'text-slate-300');
+      });
+      document.getElementById(`filter-${status}`).classList.remove('bg-slate-900', 'text-slate-300');
+      document.getElementById(`filter-${status}`).classList.add('bg-cyan-600', 'text-white');
+      renderOrdersTable();
+    }
+
+    async function assignRiderToOrder(orderId, riderId) {
+      const order = state.orders.find(o => o.order_id === orderId);
+      const currentStatus = order ? order.order_status : 'preparing';
+      await fetch(`${API_BASE}/delivery/update-status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: orderId,
+          status: currentStatus,
+          delivery_staff_id: riderId || null,
+          updated_by: currentUser.user_id
+        })
+      });
+      showToast(`Rider assigned to Order #${orderId}!`);
+      syncWithBackend();
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      await fetch(`${API_BASE}/delivery/update-status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: orderId,
+          status: newStatus,
+          updated_by: currentUser.user_id
+        })
+      });
+      showToast(`Order #${orderId} updated to ${newStatus.replace(/_/g, ' ').toUpperCase()} (SMS & Email sent)`);
+      syncWithBackend();
+    }
+
+    async function riderAcceptAndDeliver(orderId, newStatus) {
+      await fetch(`${API_BASE}/delivery/update-status`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          order_id: orderId,
+          status: newStatus,
+          delivery_staff_id: currentUser.user_id,
+          updated_by: currentUser.user_id
+        })
+      });
+      showToast(`Order #${orderId} marked as ${newStatus.replace(/_/g, ' ').toUpperCase()}!`);
+      syncWithBackend();
+    }
+
+    async function handleCustomerOnlineOrder(e) {
+      e.preventDefault();
+      const r = parseInt(document.getElementById('cust-qty-refill').value) || 0;
+      const n = parseInt(document.getElementById('cust-qty-new').value) || 0;
+      const total = calcCustomerTotal();
+      if (total <= 0) {
+        showToast('Please select at least 1 item.', true);
+        return;
+      }
+
+      const orderType = document.getElementById('cust-order-type')?.value || 'delivery';
+      const noteText = document.getElementById('cust-order-notes')?.value.trim() || '';
+      const rawAddr = document.getElementById('cust-order-address').value.trim();
+      const deliveryAddr = orderType === 'pickup'
+        ? 'Station Pick-up'
+        : (noteText ? `${rawAddr} (Note: ${noteText})` : rawAddr);
+
+      await fetch(`${API_BASE}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_id: currentUser.customer_id,
+          order_type: orderType,
+          delivery_address: deliveryAddr,
+          payment_method: document.getElementById('cust-order-payment').value,
+          total_amount: total,
+          items_summary: `${r}x Refill, ${n}x New Container`
+        })
+      });
+
+      if (document.getElementById('cust-order-notes')) {
+        document.getElementById('cust-order-notes').value = '';
+      }
+      showToast('Order placed! Confirmation email & SMS sent.');
+      syncWithBackend();
+    }
+
+    function openAddRiderModal() { document.getElementById('modal-add-rider').classList.remove('hidden'); }
+    function closeAddRiderModal() { document.getElementById('modal-add-rider').classList.add('hidden'); }
+    function openNewOrderModal() { document.getElementById('modal-order').classList.remove('hidden'); }
+    function closeNewOrderModal() { document.getElementById('modal-order').classList.add('hidden'); }
+    function openCustomerModal() { document.getElementById('modal-customer').classList.remove('hidden'); }
+    function closeCustomerModal() { document.getElementById('modal-customer').classList.add('hidden'); }
+
+    function openNewOrderForCustomer(customerId) {
+      document.getElementById('order-customer-select').value = customerId;
+      openNewOrderModal();
+    }
+
+    function populateDropdowns() {
+      const custSel = document.getElementById('order-customer-select');
+      if (custSel) {
+        custSel.innerHTML = state.customers.map(c =>
+          `<option value="${c.customer_id}">${c.full_name} (${c.phone})</option>`
+        ).join('');
+      }
+      const sortedRiders = [...state.riders].sort((a, b) => a.user_id - b.user_id);
+      const riderOptionsHtml = `<option value="">-- Choose a Rider --</option>` + sortedRiders.map((r, i) =>
+        `<option value="${r.user_id}">${buildRiderOptionLabel(r, i)}</option>`
+      ).join('');
+
+      const riderSel = document.getElementById('order-rider-select');
+      if (riderSel) riderSel.innerHTML = riderOptionsHtml;
+    }
+
+    function calculateOrderTotal() {
+      const r = parseInt(document.getElementById('qty-refill').value) || 0;
+      const n = parseInt(document.getElementById('qty-new-container').value) || 0;
+      const total = (r * 35) + (n * 250);
+      document.getElementById('modal-calculated-total').innerText = `PHP ${total.toFixed(2)}`;
+      return total;
+    }
+
+    async function handleAddRiderSubmit(e) {
+      e.preventDefault();
+      const res = await fetch(`${API_BASE}/auth/add-rider`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: document.getElementById('rider-name').value,
+          email: document.getElementById('rider-email').value,
+          phone: document.getElementById('rider-phone').value,
+          password: document.getElementById('rider-password').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showToast(data.error || 'Failed to add rider', true);
+        return;
+      }
+      document.getElementById('form-add-rider').reset();
+      closeAddRiderModal();
+      showToast('Rider account created successfully!');
+      syncWithBackend();
+    }
+
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+      const customerId = parseInt(document.getElementById('order-customer-select').value);
+      const riderId = document.getElementById('order-rider-select').value || null;
+      const r = parseInt(document.getElementById('qty-refill').value) || 0;
+      const n = parseInt(document.getElementById('qty-new-container').value) || 0;
+      const total = calculateOrderTotal();
+
+      await fetch(`${API_BASE}/orders`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          customer_id: customerId,
+          delivery_staff_id: riderId,
+          order_type: document.getElementById('order-type-select').value,
+          payment_method: document.getElementById('order-payment-select').value,
+          total_amount: total,
+          items_summary: `${r}x Refill, ${n}x New Container`
+        })
+      });
+
+      closeNewOrderModal();
+      showToast('Order created & notification sent!');
+      syncWithBackend();
+    }
+
+    async function handleCustomerSubmit(e) {
+      e.preventDefault();
+      await fetch(`${API_BASE}/customers`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          full_name: document.getElementById('cust-fullname').value.trim(),
+          email: document.getElementById('cust-email').value.trim(),
+          phone: document.getElementById('cust-phone').value.trim(),
+          address: document.getElementById('cust-address').value.trim(),
+          landmarks: document.getElementById('cust-landmark').value.trim(),
+          map_link: document.getElementById('cust-map').value.trim()
+        })
+      });
+      document.getElementById('form-new-customer').reset();
+      closeCustomerModal();
+      showToast('Customer added!');
+      syncWithBackend();
+    }
+
+    async function clearNotifications() {
+      try {
+        await fetch(`${API_BASE}/notifications`, { method: 'DELETE' });
+      } catch (e) {}
+      state.notifications = [];
+      renderStats();
+      renderNotifications();
+      showToast('Notification logs cleared.');
+    }
+
+    function showToast(msg, isError = false) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `bg-slate-800 border ${isError ? 'border-rose-500/50 text-rose-300' : 'border-emerald-500/50 text-emerald-300'} px-4 py-3 rounded-xl shadow-xl text-xs font-semibold pointer-events-auto`;
+      toast.innerText = msg;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3500);
+    }
+  </script>
+</body>
+</html>
