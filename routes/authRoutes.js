@@ -92,7 +92,7 @@ router.post('/register', async (req, res) => {
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const [userResult] = await db.query(
-      'INSERT INTO users (full_name, email, phone, password, password_hash, role) VALUES (?, ?, ?, ?, ?, "customer")',
+      "INSERT INTO users (full_name, email, phone, password, password_hash, role) VALUES (?, ?, ?, ?, ?, 'customer')",
       [full_name, email, phone, hashedPassword, hashedPassword]
     );
 
@@ -144,7 +144,7 @@ router.post('/register', async (req, res) => {
 router.get('/riders', async (req, res) => {
   try {
     const [riders] = await db.query(
-      'SELECT * FROM users WHERE LOWER(role) IN ("rider", "delivery_staff") ORDER BY 1 ASC'
+      "SELECT * FROM users WHERE LOWER(role) IN ('rider', 'delivery_staff') ORDER BY 1 ASC"
     );
     res.json(riders);
   } catch (err) {
@@ -211,7 +211,7 @@ router.delete('/riders/:id', async (req, res) => {
   try {
     await db.query('SET FOREIGN_KEY_CHECKS = 0');
     await db.query('UPDATE orders SET delivery_staff_id = NULL WHERE delivery_staff_id = ?', [riderId]);
-    await db.query('DELETE FROM users WHERE user_id = ? AND LOWER(role) IN ("rider", "delivery_staff")', [riderId]);
+    await db.query("DELETE FROM users WHERE user_id = ? AND LOWER(role) IN ('rider', 'delivery_staff')", [riderId]);
     await db.query('SET FOREIGN_KEY_CHECKS = 1');
     res.json({ message: 'Rider deleted successfully' });
   } catch (err) {
