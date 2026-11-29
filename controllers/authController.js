@@ -117,16 +117,30 @@ exports.addRider = async (req, res) => {
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const [result] = await db.execute(
-      'INSERT INTO users (full_name, email, password, password_hash, phone, role) VALUES (?, ?, ?, ?, ?, ?)',
-      [full_name, email, hashedPassword, hashedPassword, phone, 'rider']
-    );
+    let result;
+    try {
+      [result] = await db.execute(
+        'INSERT INTO users (full_name, email, password, password_hash, phone, role) VALUES (?, ?, ?, ?, ?, ?)',
+        [full_name, email, hashedPassword, hashedPassword, phone, 'rider']
+      );
+    } catch (insertErr) {
+      // Fallback kung 'delivery_staff' ang nakalagay sa ENUM ng database
+      [result] = await db.execute(
+        'INSERT INTO users (full_name, email, password, password_hash, phone, role) VALUES (?, ?, ?, ?, ?, ?)',
+        [full_name, email, hashedPassword, hashedPassword, phone, 'delivery_staff']
+      );
+    }
 
-    await sendEmail(
-      email,
-      'AquaSync Rider Account Created',
-      `Hi ${full_name}, the station owner created a Rider account for you. Log in using your email (${email}) to view assigned water deliveries.`
-    );
+    // Huwag hayaang mag-crash ang addRider kung walang email config sa cloud
+    try {
+      await sendEmail(
+        email,
+        'AquaSync Rider Account Created',
+        `Hi ${full_name}, the station owner created a Rider account for you. Log in using your email (${email}) to view assigned water deliveries.`
+      );
+    } catch (emailErr) {
+      console.warn('Rider welcome email skipped:', emailErr.message);
+    }
 
     res.status(201).json({
       message: 'Rider added successfully!',
@@ -148,10 +162,11 @@ exports.addRider = async (req, res) => {
 exports.getAllRiders = async (req, res) => {
   try {
     const [riders] = await db.execute(
-      "SELECT user_id, full_name, email, phone, created_at FROM users WHERE role IN ('rider', 'delivery_staff') ORDER BY user_id DESC"
+      "SELECT user_id, full_name, email, phone FROM users WHERE role IN ('rider', 'delivery_staff') ORDER BY user_id DESC"
     );
     res.status(200).json(riders);
   } catch (error) {
+    console.error('Get riders error:', error);
     res.status(500).json({ error: error.message });
   }
 };
