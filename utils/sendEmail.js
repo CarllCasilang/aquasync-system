@@ -63,4 +63,7 @@ async function sendAquaSyncEmail(arg1, arg2, arg3, arg4 = null) {
   }
 }
 
-module.exports = { sendAquaSyncEmail };
+sendAquaSyncEmail.sendEmail = sendAquaSyncEmail;
+sendAquaSyncEmail.sendAquaSyncEmail = sendAquaSyncEmail;
+
+module.exports = sendAquaSyncEmail;
