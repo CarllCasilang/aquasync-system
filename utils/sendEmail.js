@@ -1,36 +1,25 @@
-const nodemailer = require('nodemailer');
 require('dotenv').config();
 
-const emailUser = (process.env.EMAIL_USER || '').trim();
-const emailPass = (process.env.EMAIL_PASS || '').trim();
-
-const transporter = nodemailer.createTransport({
-  service: 'gmail',
-  auth: {
-    user: emailUser,
-    pass: emailPass,
-  },
-});
-
 async function sendAquaSyncEmail(arg1, arg2, arg3, arg4 = null) {
+  const brevoApiKey = (process.env.BREVO_API_KEY || '').trim();
+  const senderEmail = (process.env.EMAIL_USER || '').trim();
+
   let toEmail, subject, textMessage, customHtml;
 
-  // Suportahan ang object format: { to, subject, text, html }
   if (typeof arg1 === 'object' && arg1 !== null) {
     toEmail = arg1.to;
     subject = arg1.subject;
     textMessage = arg1.text;
     customHtml = arg1.html || null;
   } else {
-    // Suportahan din ang lumang 4-argument format: (toEmail, subject, textMessage, customHtml)
     toEmail = arg1;
     subject = arg2;
     textMessage = arg3;
     customHtml = arg4;
   }
 
-  if (!toEmail || !emailUser || !emailPass) {
-    console.log('Email skipped (missing recipient or EMAIL_USER / EMAIL_PASS in environment)');
+  if (!toEmail || !brevoApiKey || !senderEmail) {
+    console.log('Email skipped (missing recipient, BREVO_API_KEY, or EMAIL_USER)');
     return false;
   }
 
@@ -44,14 +33,29 @@ async function sendAquaSyncEmail(arg1, arg2, arg3, arg4 = null) {
   `;
 
   try {
-    await transporter.sendMail({
-      from: `"AquaSync - Rich In Wellness" <${emailUser}>`,
-      to: toEmail,
-      subject: subject,
-      text: textMessage,
-      html: customHtml || defaultHtml,
+    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        'accept': 'application/json',
+        'api-key': brevoApiKey,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: { name: 'AquaSync - Rich In Wellness', email: senderEmail },
+        to: [{ email: toEmail }],
+        subject: subject,
+        textContent: textMessage,
+        htmlContent: customHtml || defaultHtml,
+      }),
     });
-    console.log(`Email sent to ${toEmail}`);
+
+    if (!response.ok) {
+      const errText = await response.text();
+      console.error('Brevo API error:', response.status, errText);
+      return false;
+    }
+
+    console.log(`Email sent to ${toEmail} via Brevo`);
     return true;
   } catch (error) {
     console.error('Email send error:', error.message);
