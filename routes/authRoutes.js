@@ -113,20 +113,24 @@ router.post('/register', async (req, res) => {
 
     const sendAquaSyncEmail = req.app.locals.sendAquaSyncEmail;
     if (typeof sendAquaSyncEmail === 'function' && email) {
-      await sendAquaSyncEmail({
-        to: email,
-        subject: 'Welcome to AquaSync - Account Registered',
-        text: `Hi ${full_name}, your AquaSync account for Rich In Wellness Purified Drinking Water is now active. Delivery Address: ${address || 'N/A'}.`,
-        html: `
-          <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
-            <h2 style="color: #0284c7;">Welcome to AquaSync!</h2>
-            <p>Hi <strong>${full_name}</strong>,</p>
-            <p>Your customer account for <strong>Rich In Wellness Purified Drinking Water</strong> has been successfully created.</p>
-            <p><strong>Delivery Address:</strong> ${address || 'N/A'}</p>
-            <p>You can now sign in to order purified water online and track your delivery.</p>
-          </div>
-        `
-      });
+      try {
+        await sendAquaSyncEmail({
+          to: email,
+          subject: 'Welcome to AquaSync - Account Registered',
+          text: `Hi ${full_name}, your AquaSync account for Rich In Wellness Purified Drinking Water is now active. Delivery Address: ${address || 'N/A'}.`,
+          html: `
+            <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
+              <h2 style="color: #0284c7;">Welcome to AquaSync!</h2>
+              <p>Hi <strong>${full_name}</strong>,</p>
+              <p>Your customer account for <strong>Rich In Wellness Purified Drinking Water</strong> has been successfully created.</p>
+              <p><strong>Delivery Address:</strong> ${address || 'N/A'}</p>
+              <p>You can now sign in to order purified water online and track your delivery.</p>
+            </div>
+          `
+        });
+      } catch (emailErr) {
+        console.warn('Welcome email skipped:', emailErr.message);
+      }
     }
 
     res.json({ message: 'Registration successful', user: newUser[0] });
@@ -140,12 +144,12 @@ router.post('/register', async (req, res) => {
 router.get('/riders', async (req, res) => {
   try {
     const [riders] = await db.query(
-      'SELECT user_id, full_name, email, phone, role FROM users WHERE role = "rider" ORDER BY user_id ASC'
+      'SELECT * FROM users WHERE LOWER(role) IN ("rider", "delivery_staff") ORDER BY 1 ASC'
     );
     res.json(riders);
   } catch (err) {
     console.error('Fetch riders error:', err);
-    res.status(500).json({ error: 'Failed to fetch riders' });
+    res.status(500).json({ error: 'Failed to fetch riders', details: err.sqlMessage || err.message });
   }
 });
 
@@ -153,39 +157,51 @@ router.get('/riders', async (req, res) => {
 router.post('/add-rider', async (req, res) => {
   const { full_name, email, phone, password } = req.body;
   try {
-    const [existing] = await db.query('SELECT user_id FROM users WHERE email = ?', [email]);
+    const [existing] = await db.query('SELECT * FROM users WHERE email = ?', [email]);
     if (existing.length > 0) {
       return res.status(400).json({ error: 'Email is already registered' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
-    const [result] = await db.query(
-      'INSERT INTO users (full_name, email, phone, password, password_hash, role) VALUES (?, ?, ?, ?, ?, "rider")',
-      [full_name, email, phone, hashedPassword, hashedPassword]
-    );
+    let result;
+    try {
+      [result] = await db.query(
+        'INSERT INTO users (full_name, email, phone, password, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)',
+        [full_name, email, phone, hashedPassword, hashedPassword, 'rider']
+      );
+    } catch (insertErr) {
+      [result] = await db.query(
+        'INSERT INTO users (full_name, email, phone, password, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)',
+        [full_name, email, phone, hashedPassword, hashedPassword, 'delivery_staff']
+      );
+    }
 
     const sendAquaSyncEmail = req.app.locals.sendAquaSyncEmail;
     if (typeof sendAquaSyncEmail === 'function' && email) {
-      await sendAquaSyncEmail({
-        to: email,
-        subject: 'AquaSync Rider Account Created',
-        text: `Hi ${full_name}, your Rider account for AquaSync is ready. Login Email: ${email}`,
-        html: `
-          <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
-            <h2 style="color: #0284c7;">AquaSync Rider Account Ready</h2>
-            <p>Hi <strong>${full_name}</strong>,</p>
-            <p>You have been registered as a delivery rider for <strong>Rich In Wellness Purified Drinking Water</strong>.</p>
-            <p><strong>Login Email:</strong> ${email}</p>
-          </div>
-        `
-      });
+      try {
+        await sendAquaSyncEmail({
+          to: email,
+          subject: 'AquaSync Rider Account Created',
+          text: `Hi ${full_name}, your Rider account for AquaSync is ready. Login Email: ${email}`,
+          html: `
+            <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
+              <h2 style="color: #0284c7;">AquaSync Rider Account Ready</h2>
+              <p>Hi <strong>${full_name}</strong>,</p>
+              <p>You have been registered as a delivery rider for <strong>Rich In Wellness Purified Drinking Water</strong>.</p>
+              <p><strong>Login Email:</strong> ${email}</p>
+            </div>
+          `
+        });
+      } catch (emailErr) {
+        console.warn('Rider email skipped:', emailErr.message);
+      }
     }
 
     res.json({ message: 'Rider added successfully', rider_id: result.insertId });
   } catch (err) {
     console.error('Add rider error:', err);
-    res.status(500).json({ error: 'Failed to add rider' });
+    res.status(500).json({ error: 'Failed to add rider', details: err.sqlMessage || err.message });
   }
 });
 
@@ -195,7 +211,7 @@ router.delete('/riders/:id', async (req, res) => {
   try {
     await db.query('SET FOREIGN_KEY_CHECKS = 0');
     await db.query('UPDATE orders SET delivery_staff_id = NULL WHERE delivery_staff_id = ?', [riderId]);
-    await db.query('DELETE FROM users WHERE user_id = ? AND role = "rider"', [riderId]);
+    await db.query('DELETE FROM users WHERE user_id = ? AND LOWER(role) IN ("rider", "delivery_staff")', [riderId]);
     await db.query('SET FOREIGN_KEY_CHECKS = 1');
     res.json({ message: 'Rider deleted successfully' });
   } catch (err) {
