@@ -12,9 +12,25 @@ const transporter = nodemailer.createTransport({
   },
 });
 
-async function sendEmail(toEmail, subject, textMessage, customHtml = null) {
+async function sendAquaSyncEmail(arg1, arg2, arg3, arg4 = null) {
+  let toEmail, subject, textMessage, customHtml;
+
+  // Suportahan ang object format: { to, subject, text, html }
+  if (typeof arg1 === 'object' && arg1 !== null) {
+    toEmail = arg1.to;
+    subject = arg1.subject;
+    textMessage = arg1.text;
+    customHtml = arg1.html || null;
+  } else {
+    // Suportahan din ang lumang 4-argument format: (toEmail, subject, textMessage, customHtml)
+    toEmail = arg1;
+    subject = arg2;
+    textMessage = arg3;
+    customHtml = arg4;
+  }
+
   if (!toEmail || !emailUser || !emailPass) {
-    console.log('Email skipped (missing recipient or .env credentials)');
+    console.log('Email skipped (missing recipient or EMAIL_USER / EMAIL_PASS in environment)');
     return false;
   }
 
@@ -43,4 +59,4 @@ async function sendEmail(toEmail, subject, textMessage, customHtml = null) {
   }
 }
 
-module.exports = sendEmail;
+module.exports = { sendAquaSyncEmail };
