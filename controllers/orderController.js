@@ -118,8 +118,20 @@ exports.reorder = async (req, res) => {
 
 // Fetch all orders with customer location & assigned rider/deliverer
 exports.getAllOrders = async (req, res) => {
+  const { period = 'all' } = req.query;
+
   try {
-    const [orders] = await db.execute(`
+    let whereClause = '';
+    const params = [];
+
+    if (period === 'this_month') {
+      whereClause = `WHERE YEAR(o.created_at) = YEAR(CURDATE()) AND MONTH(o.created_at) = MONTH(CURDATE())`;
+    } else if (period === 'today') {
+      whereClause = `WHERE DATE(o.created_at) = CURDATE()`;
+    }
+
+    const [orders] = await db.execute(
+      `
       SELECT 
         o.order_id, 
         o.customer_id,
@@ -139,8 +151,11 @@ exports.getAllOrders = async (req, res) => {
       FROM orders o 
       JOIN customers c ON o.customer_id = c.customer_id 
       LEFT JOIN users u ON o.delivery_staff_id = u.user_id
+      ${whereClause}
       ORDER BY o.created_at DESC
-    `);
+    `,
+      params
+    );
     res.status(200).json(orders);
   } catch (error) {
     res.status(500).json({ error: error.message });
