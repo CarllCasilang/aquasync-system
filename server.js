@@ -49,6 +49,68 @@ app.use('/api/delivery', deliveryRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/remittances', remittanceRoutes);
 
+// GET all customer feedback
+app.get('/api/feedback', async (req, res) => {
+  try {
+    const [rows] = await db.query(
+      `SELECT feedback_id, customer_id, customer_name, order_id, rating,
+              water_quality, delivery_speed, rider_service, comment, created_at
+       FROM feedback
+       ORDER BY created_at DESC, feedback_id DESC`
+    );
+    res.json(rows);
+  } catch (err) {
+    console.error('GET /api/feedback error:', err);
+    res.status(500).json({ error: 'Failed to load feedback' });
+  }
+});
+
+// POST new customer feedback
+app.post('/api/feedback', async (req, res) => {
+  try {
+    const {
+      customer_id = null,
+      customer_name = 'Customer',
+      order_id = null,
+      rating = 5,
+      water_quality = 5,
+      delivery_speed = 5,
+      rider_service = 5,
+      comment = '',
+    } = req.body;
+
+    if (!String(comment).trim()) {
+      return res.status(400).json({ error: 'Feedback comment is required' });
+    }
+
+    const clampRating = (val) => Math.max(1, Math.min(5, Number(val) || 5));
+
+    const [result] = await db.query(
+      `INSERT INTO feedback
+        (customer_id, customer_name, order_id, rating, water_quality, delivery_speed, rider_service, comment)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        customer_id ? Number(customer_id) : null,
+        String(customer_name).trim() || 'Customer',
+        order_id ? Number(order_id) : null,
+        clampRating(rating),
+        clampRating(water_quality),
+        clampRating(delivery_speed),
+        clampRating(rider_service),
+        String(comment).trim(),
+      ]
+    );
+
+    res.status(201).json({
+      feedback_id: result.insertId,
+      message: 'Feedback saved',
+    });
+  } catch (err) {
+    console.error('POST /api/feedback error:', err);
+    res.status(500).json({ error: 'Failed to save feedback' });
+  }
+});
+
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
   console.log(`AquaSync Server running on port ${PORT}`);

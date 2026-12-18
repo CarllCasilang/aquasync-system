@@ -1,12 +1,13 @@
 {
-  "name": "AquaSync • Water Refilling Station",
+  "name": "AquaSync Water Refilling System",
   "short_name": "AquaSync",
-  "description": "Order purified drinking water online and track your delivery in real time.",
+  "description": "Rich In Wellness Purified Drinking Water Ordering & Delivery System",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#020617",
   "theme_color": "#06b6d4",
-  "orientation": "portrait",
   "icons": [
     {
       "src": "/icon.svg",

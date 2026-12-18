@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="AquaSync">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bgGrad)" />
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#06b6d4" stroke-opacity="0.22" stroke-width="6" />
+  <path d="M256 96 C256 96 138 228 138 308 C138 374 191 424 256 424 C321 424 374 374 374 308 C374 228 256 96 256 96 Z" fill="url(#dropGrad)" />
+  <path d="M214 282 C202 304 206 334 224 350" fill="none" stroke="#e0f2fe" stroke-width="14" stroke-linecap="round" stroke-opacity="0.7" />
+</svg>

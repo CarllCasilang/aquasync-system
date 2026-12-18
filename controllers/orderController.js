@@ -1,5 +1,6 @@
 const db = require('../config/db');
 const sendEmailModule = require('../utils/sendEmail');
+const sendSmsModule = require('../utils/sendSms');
 
 async function triggerEmail(to, subject, text, html) {
   const fn = typeof sendEmailModule === 'function'
@@ -12,6 +13,38 @@ async function triggerEmail(to, subject, text, html) {
   } catch (err) {
     console.error('Order email notification error:', err.message);
   }
+}
+
+async function triggerSms(phone, message) {
+  const fn = typeof sendSmsModule === 'function'
+    ? sendSmsModule
+    : sendSmsModule?.sendSms;
+
+  if (typeof fn !== 'function' || !phone) return { success: false };
+  try {
+    return await fn(phone, message);
+  } catch (err) {
+    console.error('Order SMS notification error:', err.message);
+    return { success: false, error: err.message };
+  }
+}
+
+function buildDetailedOrderSms({ customerName, orderId, itemsText, orderType, paymentMethod, totalAmount, address, isReorder = false }) {
+  const label = isReorder ? 'AquaSync Reorder Update' : 'AquaSync Order Update';
+  const fulfillment = (orderType || 'delivery').replace(/_/g, ' ').toUpperCase();
+  const payment = (paymentMethod || 'cash').toUpperCase();
+  const formattedTotal = Number(totalAmount || 0).toFixed(2);
+  const locText = address ? `\nAddress: ${address}` : '';
+
+  return [
+    `${label} - Rich In Wellness`,
+    `Hi ${customerName || 'Customer'}, natanggap na namin ang order mo:`,
+    `Order ID: #${orderId}`,
+    `Items: ${itemsText}`,
+    `Type: ${fulfillment} | Payment: ${payment}`,
+    `Total: PHP ${formattedTotal}${locText}`,
+    `Status: PENDING CONFIRMATION. Maghintay lang sa susunod na update.`
+  ].join('\n');
 }
 
 // Create new order (Online Customer or Owner)
@@ -46,26 +79,48 @@ exports.createOrder = async (req, res) => {
       [customer_id, orderId, msg]
     );
 
-    // Send Email Notification to Customer
-    const [custRows] = await db.execute('SELECT full_name, email FROM customers WHERE customer_id = ?', [customer_id]);
-    if (custRows.length > 0 && custRows[0].email) {
+    const [custRows] = await db.execute('SELECT full_name, email, phone, address FROM customers WHERE customer_id = ?', [customer_id]);
+    if (custRows.length > 0) {
       const cust = custRows[0];
-      const htmlBody = `
-        <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
-          <h2 style="color: #0284c7; margin-bottom: 6px;">AquaSync Order Confirmation</h2>
-          <p>Hi <strong>${cust.full_name}</strong>,</p>
-          <p>We have received your order from <strong>Rich In Wellness Purified Drinking Water</strong>:</p>
-          <ul>
-            <li><strong>Order ID:</strong> #${orderId}</li>
-            <li><strong>Items:</strong> ${summaryText}</li>
-            <li><strong>Fulfillment:</strong> ${(order_type || 'delivery').replace(/_/g, ' ').toUpperCase()}</li>
-            <li><strong>Payment Method:</strong> ${(payment_method || 'cash').toUpperCase()}</li>
-            <li><strong>Total Amount:</strong> PHP ${formattedTotal}</li>
-          </ul>
-          <p>Status: <strong>PENDING CONFIRMATION</strong></p>
-        </div>
-      `;
-      await triggerEmail(cust.email, `AquaSync Order #${orderId} Confirmation`, msg, htmlBody);
+      const finalAddress = delivery_address || cust.address || '';
+
+      if (cust.phone) {
+        const detailedSms = buildDetailedOrderSms({
+          customerName: cust.full_name,
+          orderId,
+          itemsText: summaryText,
+          orderType: order_type,
+          paymentMethod: payment_method,
+          totalAmount: total_amount,
+          address: finalAddress,
+          isReorder: false
+        });
+        await triggerSms(cust.phone, detailedSms);
+        await db.execute(
+          `INSERT INTO notifications (customer_id, order_id, message, type) VALUES (?, ?, ?, 'sms')`,
+          [customer_id, orderId, detailedSms]
+        );
+      }
+
+      if (cust.email) {
+        const htmlBody = `
+          <div style="font-family: Arial, sans-serif; line-height: 1.5; color: #1e293b;">
+            <h2 style="color: #0284c7; margin-bottom: 6px;">AquaSync Order Confirmation</h2>
+            <p>Hi <strong>${cust.full_name}</strong>,</p>
+            <p>We have received your order from <strong>Rich In Wellness Purified Drinking Water</strong>:</p>
+            <ul>
+              <li><strong>Order ID:</strong> #${orderId}</li>
+              <li><strong>Items:</strong> ${summaryText}</li>
+              <li><strong>Fulfillment:</strong> ${(order_type || 'delivery').replace(/_/g, ' ').toUpperCase()}</li>
+              <li><strong>Payment Method:</strong> ${(payment_method || 'cash').toUpperCase()}</li>
+              <li><strong>Total Amount:</strong> PHP ${formattedTotal}</li>
+              ${finalAddress ? `<li><strong>Address:</strong> ${finalAddress}</li>` : ''}
+            </ul>
+            <p>Status: <strong>PENDING CONFIRMATION</strong></p>
+          </div>
+        `;
+        await triggerEmail(cust.email, `AquaSync Order #${orderId} Confirmation`, msg, htmlBody);
+      }
     }
 
     res.status(201).json({ message: 'Order created successfully', order_id: orderId });
@@ -103,11 +158,36 @@ exports.reorder = async (req, res) => {
       );
     }
 
-    const [custRows] = await db.execute('SELECT full_name, email FROM customers WHERE customer_id = ?', [prevOrder.customer_id]);
-    if (custRows.length > 0 && custRows[0].email) {
+    const [custRows] = await db.execute('SELECT full_name, email, phone, address FROM customers WHERE customer_id = ?', [prevOrder.customer_id]);
+    if (custRows.length > 0) {
       const cust = custRows[0];
-      const msg = `Hi ${cust.full_name}, your reorder (#${newOrderId}) worth PHP ${Number(prevOrder.total_amount || 0).toFixed(2)} has been placed and is pending confirmation.`;
-      await triggerEmail(cust.email, `AquaSync Reorder #${newOrderId} Confirmation`, msg);
+      const finalAddress = prevOrder.delivery_address || cust.address || '';
+      const itemsText = items.length > 0
+        ? items.map(i => `${i.quantity}x Product #${i.product_id}`).join(', ')
+        : 'Water Refill';
+
+      if (cust.phone) {
+        const detailedSms = buildDetailedOrderSms({
+          customerName: cust.full_name,
+          orderId: newOrderId,
+          itemsText,
+          orderType: prevOrder.order_type,
+          paymentMethod: prevOrder.payment_method,
+          totalAmount: prevOrder.total_amount,
+          address: finalAddress,
+          isReorder: true
+        });
+        await triggerSms(cust.phone, detailedSms);
+        await db.execute(
+          `INSERT INTO notifications (customer_id, order_id, message, type) VALUES (?, ?, ?, 'sms')`,
+          [prevOrder.customer_id, newOrderId, detailedSms]
+        );
+      }
+
+      if (cust.email) {
+        const msg = `Hi ${cust.full_name}, your reorder (#${newOrderId}) worth PHP ${Number(prevOrder.total_amount || 0).toFixed(2)} has been placed and is pending confirmation.`;
+        await triggerEmail(cust.email, `AquaSync Reorder #${newOrderId} Confirmation`, msg);
+      }
     }
 
     res.status(201).json({ message: 'Reorder placed successfully', new_order_id: newOrderId });
